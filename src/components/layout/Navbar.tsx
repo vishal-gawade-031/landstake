@@ -241,11 +241,6 @@ export default function Navbar() {
                           <span>Log Out</span>
                         </button>
                       </div>
-                        >
-                          <LogOut className="w-3.5 h-3.5" />
-                          <span>Log Out</span>
-                        </button>
-                      </div>
                     </div>
                   )}
                 </div>

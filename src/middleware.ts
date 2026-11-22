@@ -17,12 +17,13 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // Define role route requirements
+  // Define route requirements
+  const isRootRoute = pathname === '/';
   const isAdminRoute = pathname.startsWith('/admin') || pathname.startsWith('/dashboard');
   const isOfficerRoute = pathname.startsWith('/officer');
   const isCitizenRoute = pathname.startsWith('/citizen');
 
-  if (!isAdminRoute && !isOfficerRoute && !isCitizenRoute) {
+  if (!isRootRoute && !isAdminRoute && !isOfficerRoute && !isCitizenRoute) {
     return NextResponse.next();
   }
 
@@ -37,15 +38,24 @@ export function middleware(req: NextRequest) {
 
   if (!token) {
     const loginUrl = new URL('/login', req.url);
-    loginUrl.searchParams.set('redirect', pathname);
+    if (!isRootRoute) {
+      loginUrl.searchParams.set('redirect', pathname);
+    }
     return NextResponse.redirect(loginUrl);
   }
 
   const payload = verifyToken(token);
   if (!payload) {
     const loginUrl = new URL('/login', req.url);
-    loginUrl.searchParams.set('redirect', pathname);
+    if (!isRootRoute) {
+      loginUrl.searchParams.set('redirect', pathname);
+    }
     return NextResponse.redirect(loginUrl);
+  }
+
+  // If root route and token is valid, proceed to Land Map page
+  if (isRootRoute) {
+    return NextResponse.next();
   }
 
   // Role validation
@@ -70,5 +80,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/officer/:path*', '/dashboard/:path*', '/citizen/:path*'],
+  matcher: ['/', '/admin/:path*', '/officer/:path*', '/dashboard/:path*', '/citizen/:path*'],
 };

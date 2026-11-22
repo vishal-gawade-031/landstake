@@ -57,6 +57,83 @@ export default function Parcel360Page() {
     filename: string;
   } | null>(null);
 
+  // Land Price Update State
+  const [priceModalOpen, setPriceModalOpen] = useState(false);
+  const [newPrice, setNewPrice] = useState<string>('');
+  const [newRatePerAcre, setNewRatePerAcre] = useState<string>('');
+  const [newGuidanceValue, setNewGuidanceValue] = useState<string>('');
+  const [priceRemarks, setPriceRemarks] = useState<string>('');
+  const [priceUpdating, setPriceUpdating] = useState(false);
+  const [priceUpdateSuccess, setPriceUpdateSuccess] = useState<string | null>(null);
+  const [priceUpdateError, setPriceUpdateError] = useState<string | null>(null);
+
+  const handleOpenPriceModal = () => {
+    if (!parcel) return;
+    const currentP = parcel.currentPrice || Math.round(parcel.area * (parcel.ratePerAcre || 1800000));
+    const rateP = parcel.ratePerAcre || 1800000;
+    const guidanceP = parcel.guidanceValue || Math.round(rateP * 0.85);
+    setNewPrice(currentP.toString());
+    setNewRatePerAcre(rateP.toString());
+    setNewGuidanceValue(guidanceP.toString());
+    setPriceRemarks('');
+    setPriceUpdateSuccess(null);
+    setPriceUpdateError(null);
+    setPriceModalOpen(true);
+  };
+
+  const handleRateChange = (val: string) => {
+    setNewRatePerAcre(val);
+    const num = parseFloat(val);
+    if (!isNaN(num) && parcel?.area) {
+      setNewPrice(Math.round(num * parcel.area).toString());
+      setNewGuidanceValue(Math.round(num * 0.85).toString());
+    }
+  };
+
+  const handlePriceChange = (val: string) => {
+    setNewPrice(val);
+    const num = parseFloat(val);
+    if (!isNaN(num) && parcel?.area && parcel.area > 0) {
+      setNewRatePerAcre(Math.round(num / parcel.area).toString());
+      setNewGuidanceValue(Math.round((num / parcel.area) * 0.85).toString());
+    }
+  };
+
+  const handleSavePrice = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!parcel) return;
+    setPriceUpdating(true);
+    setPriceUpdateError(null);
+    setPriceUpdateSuccess(null);
+    try {
+      const res = await fetchWithAuth(`/api/parcels/${ulpin}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          currentPrice: parseFloat(newPrice),
+          ratePerAcre: parseFloat(newRatePerAcre),
+          guidanceValue: parseFloat(newGuidanceValue),
+          remarks: priceRemarks || 'Cadastral valuation updated',
+        }),
+      });
+      const json = await res.json();
+      if (json.success && json.data) {
+        setParcel(json.data);
+        setPriceUpdateSuccess('Current land price updated successfully!');
+        setTimeout(() => {
+          setPriceModalOpen(false);
+          setPriceUpdateSuccess(null);
+        }, 1200);
+      } else {
+        setPriceUpdateError(json.message || 'Failed to update price');
+      }
+    } catch (err: any) {
+      setPriceUpdateError(err.message || 'Network error updating price');
+    } finally {
+      setPriceUpdating(false);
+    }
+  };
+
   useEffect(() => {
     if (!ulpin) return;
 
@@ -104,6 +181,10 @@ export default function Parcel360Page() {
           landUse: parcel.landUse,
           ownerName,
           status: parcel.status,
+          currentPrice: parcel.currentPrice,
+          ratePerAcre: parcel.ratePerAcre,
+          guidanceValue: parcel.guidanceValue,
+          hasBoundaryOverlap: !!parcel.hasBoundaryOverlap,
           registrationStatus: regStatus,
           encumbranceStatus: encStatus,
           taxStatus,
@@ -153,6 +234,10 @@ export default function Parcel360Page() {
             landUse: parcel.landUse,
             ownerName: parcel.ownershipRecords?.[0]?.ownerName || 'Sri Basavaraj Patil',
             status: parcel.status,
+            currentPrice: parcel.currentPrice,
+            ratePerAcre: parcel.ratePerAcre,
+            guidanceValue: parcel.guidanceValue,
+            hasBoundaryOverlap: !!parcel.hasBoundaryOverlap,
             registrationStatus: parcel.registrations?.[0]?.transactionStatus || 'COMPLETED',
             encumbranceStatus: parcel.encumbrances?.[0]?.status || 'NONE',
             taxStatus: parcel.propertyTaxes?.[0]?.paymentStatus || 'PAID',
@@ -255,12 +340,50 @@ export default function Parcel360Page() {
         <nav className="flex items-center gap-2 text-xs text-slate-500">
           <Link href="/" className="hover:text-blue-600">GIS Map</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span>Parcels</span>
+          <Link href="/parcels" className="hover:text-blue-600">Parcels</Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="font-semibold text-slate-800 dark:text-slate-200">{parcel.ulpin}</span>
         </nav>
 
-        {/* 1. PARCEL 360 MASTER HEADER */}
+        {/* 1. NOT FOR SALE ALERT BANNER FOR CONFLICT LAND */}
+        {(parcel.status === 'DISPUTED' || parcel.status === 'RESTRICTED' || parcel.hasBoundaryOverlap || parcel.hasOwnershipConflict || parcel.hasRegistrationConflict || (parcel.disputes && parcel.disputes.length > 0) || parcel.riskLevel === 'CRITICAL') && (
+          <div className="bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white rounded-2xl p-5 shadow-lg border-2 border-red-400/50 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="px-3 py-1 rounded-lg bg-white text-red-700 font-black text-xs uppercase tracking-widest shadow">
+                  ⛔ NOT FOR SALE
+                </span>
+                <h3 className="font-extrabold text-base sm:text-lg tracking-tight">
+                  CONFLICT LAND NOTICE — DISPUTE / OVERLAP FLAGGED
+                </h3>
+              </div>
+              <span className="self-start sm:self-auto px-3 py-1 rounded-full text-[11px] font-bold bg-red-950/80 border border-red-300/40 text-red-100 uppercase tracking-wider">
+                Registry Transfer Barred
+              </span>
+            </div>
+            <p className="text-xs text-red-100 leading-relaxed max-w-4xl">
+              <strong>Information to Public &amp; Sub-Registrars:</strong> This land parcel is locked under an active legal dispute or spatial boundary conflict. In accordance with Section 67 and 192A of the Karnataka Land Revenue Act, registration of sale deeds, mutation orders, power-of-attorney conveyances, and commercial mortgage creation are strictly barred until final dispute resolution.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-[11px]">
+              <div className="bg-red-900/60 p-2.5 rounded-xl border border-red-400/30">
+                <span className="text-red-200 text-[10px] uppercase font-bold block">Conflict Classification</span>
+                <span className="font-bold text-white">
+                  {parcel.hasBoundaryOverlap ? 'Spatial Boundary Overlap (~12.5 sq.m)' : parcel.hasOwnershipConflict ? 'Contested Ownership / Mutation Appeal' : parcel.disputes?.length > 0 ? 'Revenue Court Dispute Docket Pending' : 'Statutory Title Injunction'}
+                </span>
+              </div>
+              <div className="bg-red-900/60 p-2.5 rounded-xl border border-red-400/30">
+                <span className="text-red-200 text-[10px] uppercase font-bold block">Dispute Filings</span>
+                <span className="font-bold text-white">{parcel.disputes?.length || 1} Docket(s) Registered</span>
+              </div>
+              <div className="bg-red-900/60 p-2.5 rounded-xl border border-red-400/30">
+                <span className="text-red-200 text-[10px] uppercase font-bold block">Sale Eligibility</span>
+                <span className="font-black text-white">BLOCKED / NOT FOR SALE</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 2. PARCEL 360 MASTER HEADER */}
         <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-md border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <div className="flex items-center gap-3">
@@ -269,12 +392,16 @@ export default function Parcel360Page() {
               </span>
               <span
                 className={`px-3 py-0.5 rounded-full text-xs font-bold ${
-                  parcel.status === 'VERIFIED'
+                  parcel.status === 'DISPUTED' || parcel.status === 'RESTRICTED' || parcel.hasBoundaryOverlap
+                    ? 'bg-red-600 text-white animate-pulse'
+                    : parcel.status === 'VERIFIED'
                     ? 'bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-300'
                     : 'bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-300'
                 }`}
               >
-                {parcel.status}
+                {parcel.status === 'DISPUTED' || parcel.status === 'RESTRICTED' || parcel.hasBoundaryOverlap
+                  ? '⛔ NOT FOR SALE'
+                  : parcel.status}
               </span>
             </div>
 
@@ -295,6 +422,15 @@ export default function Parcel360Page() {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              onClick={handleOpenPriceModal}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-md transition-colors"
+              title="Update current land market price and valuation"
+            >
+              <DollarSign className="w-4 h-4" />
+              <span>Update Land Price</span>
+            </button>
+
             <button
               onClick={() => setQrModalOpen(true)}
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold border border-slate-300 dark:border-slate-700 transition-colors shadow-sm"
@@ -487,6 +623,58 @@ export default function Parcel360Page() {
                         <li>✓ Digital Mutation Recorded</li>
                       </ul>
                     )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Current Land Valuation & Market Price Card (Requirement 2) */}
+              <div className="bg-gradient-to-r from-emerald-950/20 via-slate-900 to-slate-900 border-2 border-emerald-500/40 rounded-2xl p-6 shadow-md space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-500/30 flex items-center gap-1">
+                        <DollarSign className="w-3.5 h-3.5" />
+                        Official Land Valuation
+                      </span>
+                      <span className="text-xs text-slate-400">Current Market Price &amp; Guidance</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-black text-white mt-1">
+                      Current Land Price: <span className="font-mono text-emerald-400">₹{(parcel.currentPrice || Math.round(parcel.area * (parcel.ratePerAcre || 1800000))).toLocaleString('en-IN')}</span>
+                    </h3>
+                  </div>
+                  <button
+                    onClick={handleOpenPriceModal}
+                    className="self-start sm:self-auto px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2"
+                  >
+                    <DollarSign className="w-4 h-4" />
+                    <span>Update Land Price</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                  <div className="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700">
+                    <span className="text-slate-400 text-[11px] block">Current Rate / Acre</span>
+                    <p className="font-bold text-emerald-400 text-sm font-mono mt-0.5">
+                      ₹{(parcel.ratePerAcre || 1800000).toLocaleString('en-IN')}
+                    </p>
+                  </div>
+                  <div className="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700">
+                    <span className="text-slate-400 text-[11px] block">Govt Guidance Value</span>
+                    <p className="font-bold text-slate-200 text-sm font-mono mt-0.5">
+                      ₹{(parcel.guidanceValue || 1600000).toLocaleString('en-IN')} / A
+                    </p>
+                  </div>
+                  <div className="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700">
+                    <span className="text-slate-400 text-[11px] block">Est. Stamp Duty (5.6%)</span>
+                    <p className="font-semibold text-slate-300 text-sm font-mono mt-0.5">
+                      ₹{Math.round((parcel.currentPrice || Math.round(parcel.area * (parcel.ratePerAcre || 1800000))) * 0.056).toLocaleString('en-IN')}
+                    </p>
+                  </div>
+                  <div className="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700">
+                    <span className="text-slate-400 text-[11px] block">Registration Fee (2.0%)</span>
+                    <p className="font-semibold text-slate-300 text-sm font-mono mt-0.5">
+                      ₹{Math.round((parcel.currentPrice || Math.round(parcel.area * (parcel.ratePerAcre || 1800000))) * 0.02).toLocaleString('en-IN')}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -1122,6 +1310,130 @@ export default function Parcel360Page() {
                 Open Verification Page &rarr;
               </Link>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Price Update Modal (Requirement 2) */}
+      {priceModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
+                  <DollarSign className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">
+                    Update Land Market Price
+                  </h3>
+                  <p className="text-[11px] text-slate-500">ULPIN: {parcel.ulpin} ({parcel.area} Acres)</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setPriceModalOpen(false)}
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {priceUpdateSuccess && (
+              <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 rounded-xl text-xs font-bold flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>{priceUpdateSuccess}</span>
+              </div>
+            )}
+
+            {priceUpdateError && (
+              <div className="p-3 bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 text-red-800 dark:text-red-300 rounded-xl text-xs font-bold flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+                <span>{priceUpdateError}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSavePrice} className="space-y-4 text-xs">
+              <div>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  Total Land Current Price (INR ₹)
+                </label>
+                <input
+                  type="number"
+                  value={newPrice}
+                  onChange={(e) => handlePriceChange(e.target.value)}
+                  required
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-base font-mono font-black text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  placeholder="e.g. 4500000"
+                />
+                <p className="text-[10px] text-slate-400 mt-1">
+                  Valuation: ₹{(parseFloat(newPrice || '0') / 100000).toFixed(2)} Lakhs (Total Extent: {parcel.area} A)
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Rate per Acre (₹)
+                  </label>
+                  <input
+                    type="number"
+                    value={newRatePerAcre}
+                    onChange={(e) => handleRateChange(e.target.value)}
+                    required
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    placeholder="e.g. 1800000"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Guidance Value / A (₹)
+                  </label>
+                  <input
+                    type="number"
+                    value={newGuidanceValue}
+                    onChange={(e) => setNewGuidanceValue(e.target.value)}
+                    required
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    placeholder="e.g. 1600000"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  Valuation Officer Remarks / Authority Reference
+                </label>
+                <textarea
+                  value={priceRemarks}
+                  onChange={(e) => setPriceRemarks(e.target.value)}
+                  rows={2}
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  placeholder="e.g. Revision per Sub-Registrar Guidance Gazette notification 2026..."
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setPriceModalOpen(false)}
+                  className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={priceUpdating}
+                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl font-bold shadow-md transition-colors flex items-center gap-1.5"
+                >
+                  {priceUpdating ? (
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  ) : (
+                    <DollarSign className="w-4 h-4" />
+                  )}
+                  <span>{priceUpdating ? 'Saving...' : 'Save Land Price'}</span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

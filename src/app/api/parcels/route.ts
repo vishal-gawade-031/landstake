@@ -19,13 +19,25 @@ export async function GET(req: NextRequest) {
     const where: any = {};
 
     if (search) {
+      const s = search.trim();
+      const sLower = s.toLowerCase();
+      const sUpper = s.toUpperCase();
+      const sCapital = s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+
       where.OR = [
-        { ulpin: { contains: search } },
-        { surveyNo: { contains: search } },
-        { village: { contains: search } },
-        { taluk: { contains: search } },
-        { district: { contains: search } },
-        { ownershipRecords: { some: { ownerName: { contains: search } } } },
+        { ulpin: { contains: s } },
+        { ulpin: { contains: sUpper } },
+        { surveyNo: { contains: s } },
+        { surveyNo: { contains: sUpper } },
+        { village: { contains: s } },
+        { village: { contains: sCapital } },
+        { village: { contains: sLower } },
+        { taluk: { contains: s } },
+        { taluk: { contains: sCapital } },
+        { district: { contains: s } },
+        { district: { contains: sCapital } },
+        { ownershipRecords: { some: { ownerName: { contains: s } } } },
+        { ownershipRecords: { some: { ownerName: { contains: sCapital } } } },
       ];
     }
 

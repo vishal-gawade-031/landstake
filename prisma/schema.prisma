@@ -52,6 +52,9 @@ model Parcel {
   hasRegistrationConflict Boolean  @default(false)
   hasEncumbrance          Boolean  @default(false)
   hasTaxIssue             Boolean  @default(false)
+  currentPrice            Float?   @default(4500000) // Current Market Price in INR
+  ratePerAcre             Float?   @default(1800000) // Current Market Rate per Acre in INR
+  guidanceValue           Float?   @default(1600000) // Govt Guidance Rate per Acre in INR
   createdAt               DateTime @default(now())
   updatedAt               DateTime @updatedAt
 

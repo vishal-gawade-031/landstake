@@ -44,7 +44,10 @@
         "riskLevel": "LOW",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 5500000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -90,7 +93,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Anand Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 2192000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -136,7 +142,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Suresh Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 5390000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -182,7 +191,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Mallikarjun Hiremath",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 4788000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -228,7 +240,10 @@
         "riskLevel": "HIGH",
         "owner": "Sri Lakshmi Hebbalkar",
         "overlap": true,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3008000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -274,7 +289,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Ramesh Jarkiholi",
         "overlap": true,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3280000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -320,7 +338,10 @@
         "riskLevel": "LOW",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 4884000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -366,7 +387,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Santosh Lad",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3824000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -412,7 +436,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Basavaraj Bommai",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 3500000,
+        "currentPrice": 8960000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -458,7 +485,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Anand Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 7644000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -504,7 +534,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Suresh Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 4640000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -550,7 +583,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Mallikarjun Hiremath",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 4912000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -596,7 +632,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Lakshmi Hebbalkar",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 2200000,
+        "currentPrice": 7128000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -642,7 +681,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Ramesh Jarkiholi",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 5456000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -688,7 +730,10 @@
         "riskLevel": "LOW",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 12530000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -734,7 +779,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Santosh Lad",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 10500000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -780,7 +828,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Basavaraj Bommai",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 6272000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -826,7 +877,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Anand Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 6544000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -872,7 +926,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Suresh Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 9372000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -918,7 +975,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Mallikarjun Hiremath",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 7088000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -964,7 +1024,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Lakshmi Hebbalkar",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 3500000,
+        "currentPrice": 16100000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -1010,7 +1073,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Ramesh Jarkiholi",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 13356000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -1056,7 +1122,10 @@
         "riskLevel": "LOW",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 7904000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1102,7 +1171,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Santosh Lad",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 8176000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1148,7 +1220,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Basavaraj Bommai",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 2200000,
+        "currentPrice": 11616000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -1194,7 +1269,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Anand Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 8720000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1240,7 +1318,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Suresh Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 19670000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -1286,7 +1367,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Mallikarjun Hiremath",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 3612000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -1332,7 +1416,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Lakshmi Hebbalkar",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 2336000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1378,7 +1465,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Ramesh Jarkiholi",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 2608000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1424,7 +1514,10 @@
         "riskLevel": "LOW",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 3960000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -1470,7 +1563,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Santosh Lad",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3152000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1516,7 +1612,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Basavaraj Bommai",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 3500000,
+        "currentPrice": 7490000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -1562,7 +1661,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Anand Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 6468000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -1608,7 +1710,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Suresh Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3968000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1654,7 +1759,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Mallikarjun Hiremath",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 4240000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1700,7 +1808,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Lakshmi Hebbalkar",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 2200000,
+        "currentPrice": 6204000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -1746,7 +1857,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Ramesh Jarkiholi",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 4784000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1792,7 +1906,10 @@
         "riskLevel": "LOW",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 11060000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -1838,7 +1955,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Santosh Lad",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 9324000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -1884,7 +2004,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Basavaraj Bommai",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 5600000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1930,7 +2053,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Anand Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 5872000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -1976,7 +2102,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Suresh Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 8448000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -2022,7 +2151,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Mallikarjun Hiremath",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 6416000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -2068,7 +2200,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Lakshmi Hebbalkar",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 3500000,
+        "currentPrice": 14630000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -2114,7 +2249,10 @@
         "riskLevel": "MEDIUM",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 3500000,
+        "currentPrice": 5250000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -2160,7 +2298,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Krishnaraja Wodeyar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 4816000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -2206,7 +2347,10 @@
         "riskLevel": "LOW",
         "owner": "Sri anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3104000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -2252,7 +2396,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Devanur Mahadeva",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3456000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -2298,7 +2445,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Girija Prasad",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 5236000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -2344,7 +2494,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Sowmya Reddy",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 4160000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -2390,7 +2543,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Raghavendra Rao",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 9870000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -2436,7 +2592,10 @@
         "riskLevel": "HIGH",
         "owner": "Sri Siddaramaiah Urs",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 2800000,
+        "currentPrice": 8512000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -2482,7 +2641,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Krishnaraja Wodeyar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 5216000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -2528,7 +2690,10 @@
         "riskLevel": "LOW",
         "owner": "Sri anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 5568000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -2574,7 +2739,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Devanur Mahadeva",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 8140000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -2620,7 +2788,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Girija Prasad",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 6272000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -2666,7 +2837,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Sowmya Reddy",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 14490000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -2712,7 +2886,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Raghavendra Rao",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 12208000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -2758,7 +2935,10 @@
         "riskLevel": "HIGH",
         "owner": "Sri Siddaramaiah Urs",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 7328000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -2804,7 +2984,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Krishnaraja Wodeyar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 7680000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -2850,7 +3033,10 @@
         "riskLevel": "LOW",
         "owner": "Sri anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 11044000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -2896,7 +3082,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Devanur Mahadeva",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 8384000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -2942,7 +3131,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Girija Prasad",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 19110000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -2988,7 +3180,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Sowmya Reddy",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 15904000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -3034,7 +3229,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Raghavendra Rao",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 9440000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3080,7 +3278,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Siddaramaiah Urs",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 9792000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3126,7 +3327,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Krishnaraja Wodeyar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 13948000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -3172,7 +3376,10 @@
         "riskLevel": "LOW",
         "owner": "Sri anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 2496000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3218,7 +3425,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Devanur Mahadeva",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 6230000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -3264,7 +3474,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Girija Prasad",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 5600000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -3310,7 +3523,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Sowmya Reddy",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3552000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3356,7 +3572,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Raghavendra Rao",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3904000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3402,7 +3621,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Siddaramaiah Urs",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 2200000,
+        "currentPrice": 5852000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -3448,7 +3670,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Krishnaraja Wodeyar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 4608000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3494,7 +3719,10 @@
         "riskLevel": "LOW",
         "owner": "Sri anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 10850000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -3540,7 +3768,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Devanur Mahadeva",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 9296000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -3586,7 +3817,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Girija Prasad",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 5664000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3632,7 +3866,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Sowmya Reddy",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 6016000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3678,7 +3915,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Raghavendra Rao",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 8756000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -3724,7 +3964,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Jagadish Shettar",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 1280000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3770,7 +4013,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Vinay Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 1760000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3816,7 +4062,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Pralhad Joshi",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 3080000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -3862,7 +4111,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Shankar Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 2720000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -3908,7 +4160,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Basavaraj Horatti",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 7000000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -3954,7 +4209,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Sudha Murty Foundation",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 6440000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -4000,7 +4258,10 @@
         "riskLevel": "HIGH",
         "owner": "Sri Jagadish Shettar",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 4160000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4046,7 +4307,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Vinay Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 4640000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4092,7 +4356,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Pralhad Joshi",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 7040000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -4138,7 +4405,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Shankar Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 5600000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4184,7 +4454,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Basavaraj Horatti",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 13300000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -4230,7 +4503,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Sudha Murty Foundation",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 11480000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -4276,7 +4552,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Jagadish Shettar",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 7040000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4322,7 +4601,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Vinay Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 7520000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4368,7 +4650,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Pralhad Joshi",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 1760000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -4414,7 +4699,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Shankar Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 1760000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4460,7 +4748,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Basavaraj Horatti",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 4900000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -4506,7 +4797,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Sudha Murty Foundation",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 4760000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -4552,7 +4846,10 @@
         "riskLevel": "HIGH",
         "owner": "Sri Jagadish Shettar",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3200000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4598,7 +4895,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Vinay Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 3680000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4644,7 +4944,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Pralhad Joshi",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 5720000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -4690,7 +4993,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Shankar Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 4640000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4736,7 +5042,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Basavaraj Horatti",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 11200000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -4782,7 +5091,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Sudha Murty Foundation",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 9800000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -4828,7 +5140,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Jagadish Shettar",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 1600000,
+        "currentPrice": 6080000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4874,7 +5189,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Vinay Kulkarni",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 6560000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -4920,7 +5238,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Pralhad Joshi",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 9680000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -4966,7 +5287,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Shankar Patil",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 1600000,
+        "currentPrice": 7520000,
+        "guidanceValue": 1360000
       }
     },
     {
@@ -5012,7 +5336,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Basavaraj Horatti",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 2800000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5058,7 +5385,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Sudha Murty Foundation",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 3080000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -5104,7 +5434,10 @@
         "riskLevel": "MEDIUM",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 3500000,
+        "currentPrice": 7000000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5150,7 +5483,10 @@
         "riskLevel": "LOW",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 5170000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -5196,7 +5532,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Kiran Mazumdar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 9450000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5242,7 +5581,10 @@
         "riskLevel": "LOW",
         "owner": "Sri D. K. Shivakumar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 8540000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -5288,7 +5630,10 @@
         "riskLevel": "LOW",
         "owner": "Sri B. S. Yediyurappa",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 11900000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5334,7 +5679,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Narayana Murthy Tech Trust",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 2200000,
+        "currentPrice": 8250000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -5380,7 +5728,10 @@
         "riskLevel": "MEDIUM",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 14350000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5426,7 +5777,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Kiran Mazumdar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 9790000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -5472,7 +5826,10 @@
         "riskLevel": "LOW",
         "owner": "Sri D. K. Shivakumar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 16800000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5518,7 +5875,10 @@
         "riskLevel": "LOW",
         "owner": "Sri B. S. Yediyurappa",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 14420000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -5564,7 +5924,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Narayana Murthy Tech Trust",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 3500000,
+        "currentPrice": 19250000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5610,7 +5973,10 @@
         "riskLevel": "LOW",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 12870000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -5656,7 +6022,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Kiran Mazumdar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 21700000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5702,7 +6071,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri D. K. Shivakumar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 14410000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -5748,7 +6120,10 @@
         "riskLevel": "LOW",
         "owner": "Sri B. S. Yediyurappa",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 24150000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5794,7 +6169,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Narayana Murthy Tech Trust",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 2800000,
+        "currentPrice": 20300000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -5840,7 +6218,10 @@
         "riskLevel": "LOW",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 26600000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5886,7 +6267,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Kiran Mazumdar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 17490000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -5932,7 +6316,10 @@
         "riskLevel": "LOW",
         "owner": "Sri D. K. Shivakumar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 8050000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -5978,7 +6365,10 @@
         "riskLevel": "LOW",
         "owner": "Sri B. S. Yediyurappa",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 5830000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -6024,7 +6414,10 @@
         "riskLevel": "MEDIUM",
         "owner": "Sri Narayana Murthy Tech Trust",
         "overlap": false,
-        "areaMismatch": true
+        "areaMismatch": true,
+        "ratePerAcre": 3500000,
+        "currentPrice": 10500000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -6070,7 +6463,10 @@
         "riskLevel": "LOW",
         "owner": "anushri",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2800000,
+        "currentPrice": 9380000,
+        "guidanceValue": 2380000
       }
     },
     {
@@ -6116,7 +6512,10 @@
         "riskLevel": "LOW",
         "owner": "Sri Kiran Mazumdar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 12950000,
+        "guidanceValue": 2975000
       }
     },
     {
@@ -6162,7 +6561,10 @@
         "riskLevel": "LOW",
         "owner": "Sri D. K. Shivakumar",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 2200000,
+        "currentPrice": 8910000,
+        "guidanceValue": 1870000
       }
     },
     {
@@ -6208,7 +6610,10 @@
         "riskLevel": "LOW",
         "owner": "Sri B. S. Yediyurappa",
         "overlap": false,
-        "areaMismatch": false
+        "areaMismatch": false,
+        "ratePerAcre": 3500000,
+        "currentPrice": 15400000,
+        "guidanceValue": 2975000
       }
     }
   ]

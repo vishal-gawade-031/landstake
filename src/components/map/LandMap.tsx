@@ -19,6 +19,10 @@ import {
   Compass,
   FileBadge,
   Sparkles,
+  DollarSign,
+  MapPin,
+  Tag,
+  AlertOctagon,
 } from 'lucide-react';
 import { calculateArea, measureDistance, detectBoundaryOverlap } from '@/lib/turfAnalysis';
 import { RiskEngine } from '@/services/riskEngine';
@@ -46,6 +50,26 @@ export default function LandMap({ initialUlpin, onParcelSelect }: LandMapProps) 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDistrict, setSelectedDistrict] = useState('ALL');
   const [selectedLandUseFilter, setSelectedLandUseFilter] = useState('ALL');
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  // Compute search suggestions matching Name or Number
+  const searchSuggestions = React.useMemo(() => {
+    if (!searchQuery.trim() || !parcelsGeoJson?.features) return [];
+    const q = searchQuery.trim().toLowerCase();
+    return parcelsGeoJson.features
+      .filter((f: any) => {
+        const p = f.properties || {};
+        return (
+          p.ulpin?.toLowerCase().includes(q) ||
+          p.surveyNo?.toLowerCase().includes(q) ||
+          p.village?.toLowerCase().includes(q) ||
+          p.taluk?.toLowerCase().includes(q) ||
+          p.district?.toLowerCase().includes(q) ||
+          p.owner?.toLowerCase().includes(q)
+        );
+      })
+      .slice(0, 8);
+  }, [searchQuery, parcelsGeoJson]);
 
   // Layer Toggles
   const [activeLayers, setActiveLayers] = useState({
@@ -292,34 +316,61 @@ export default function LandMap({ initialUlpin, onParcelSelect }: LandMapProps) 
             },
             onEachFeature: (feature: any, layer: any) => {
               const props = feature.properties || {};
+              const isConflict = props.overlap || props.status === 'DISPUTED' || props.status === 'RESTRICTED' || props.hasBoundaryOverlap;
+              const priceVal = props.currentPrice || Math.round((props.area || 1) * (props.ratePerAcre || 1800000));
+              const rateVal = props.ratePerAcre || 1800000;
 
               // Popup layout
               const popupContent = `
-                <div class="p-3 text-xs font-sans min-w-[220px]">
+                <div class="p-3 text-xs font-sans min-w-[240px]">
                   <div class="flex items-center justify-between pb-1.5 border-b border-slate-200">
                     <span class="font-extrabold text-blue-900 text-sm tracking-tight">${props.ulpin}</span>
                     <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                      props.riskLevel === 'CRITICAL' || props.riskLevel === 'HIGH'
+                      isConflict
+                        ? 'bg-red-600 text-white'
+                        : props.riskLevel === 'CRITICAL' || props.riskLevel === 'HIGH'
                         ? 'bg-red-100 text-red-700'
                         : 'bg-emerald-100 text-emerald-800'
-                    }">${props.status || 'Verified'}</span>
+                    }">${isConflict ? 'NOT FOR SALE' : props.status || 'Verified'}</span>
                   </div>
+
+                  ${
+                    isConflict
+                      ? `<div class="bg-red-600 text-white p-2 rounded-md my-2 shadow-sm border border-red-700">
+                           <div class="flex items-center gap-1.5 font-black text-xs uppercase tracking-wider">
+                             <span>⛔ NOT FOR SALE</span>
+                           </div>
+                           <p class="text-[10px] text-red-100 font-normal mt-1 leading-snug">
+                             <strong>Conflict Land Notice:</strong> Active boundary overlap / legal dispute on record. Under Karnataka Land Revenue Act Section 67 & 192A, commercial sale deeds, conveyance transfers, and registry mutation are strictly barred.
+                           </p>
+                         </div>`
+                      : ''
+                  }
+
                   <div class="py-2 space-y-1 text-slate-600 text-[11px]">
                     <div class="flex justify-between">
                       <span class="text-slate-400">Survey No:</span>
                       <span class="font-semibold text-slate-800">${props.surveyNo}</span>
                     </div>
                     <div class="flex justify-between">
-                      <span class="text-slate-400">Village:</span>
+                      <span class="text-slate-400">Village & Area:</span>
                       <span class="font-semibold text-slate-800">${props.village} (${props.district})</span>
                     </div>
                     <div class="flex justify-between">
-                      <span class="text-slate-400">Area:</span>
+                      <span class="text-slate-400">Area Extent:</span>
                       <span class="font-semibold text-slate-800">${props.area} Acres</span>
                     </div>
                     <div class="flex justify-between">
                       <span class="text-slate-400">Land Use:</span>
                       <span class="font-semibold text-slate-800">${props.landUse}</span>
+                    </div>
+                    <div class="flex justify-between items-center py-1 mt-1 border-t border-slate-100">
+                      <span class="text-slate-500 font-semibold">Current Price:</span>
+                      <span class="font-extrabold text-emerald-700 text-xs font-mono">₹${priceVal.toLocaleString('en-IN')}</span>
+                    </div>
+                    <div class="flex justify-between items-center text-[10px] text-slate-500">
+                      <span>Market Rate:</span>
+                      <span class="font-medium text-slate-700">₹${rateVal.toLocaleString('en-IN')} / Acre</span>
                     </div>
                     ${
                       props.overlap
@@ -409,27 +460,39 @@ export default function LandMap({ initialUlpin, onParcelSelect }: LandMapProps) 
     }
   };
 
-  // 4. Map Search Handler
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
+  // 4. Map Search Handler for finding particular area with name or number
+  const handleSearch = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
     if (!searchQuery.trim() || !parcelsGeoJson) return;
 
     const query = searchQuery.trim().toLowerCase();
-    const found = parcelsGeoJson.features.find((f: any) => {
+    const matching = parcelsGeoJson.features.filter((f: any) => {
       const p = f.properties || {};
       return (
         p.ulpin?.toLowerCase().includes(query) ||
         p.surveyNo?.toLowerCase().includes(query) ||
         p.village?.toLowerCase().includes(query) ||
+        p.taluk?.toLowerCase().includes(query) ||
+        p.district?.toLowerCase().includes(query) ||
         p.owner?.toLowerCase().includes(query)
       );
     });
 
-    if (found) {
-      handleSelectParcel(found.properties, found);
+    if (matching.length > 0) {
+      const target = matching[0];
+      handleSelectParcel(target.properties, target);
+      setShowSuggestions(false);
+      setSidebarOpen(true);
     } else {
-      alert(`No parcel matching "${searchQuery}" found.`);
+      alert(`No area or parcel matching "${searchQuery}" found.`);
     }
+  };
+
+  const handleSelectSuggestion = (feature: any) => {
+    handleSelectParcel(feature.properties, feature);
+    setSearchQuery(feature.properties.ulpin);
+    setShowSuggestions(false);
+    setSidebarOpen(true);
   };
 
   // 5. Geolocation ("My Location")
@@ -543,13 +606,15 @@ export default function LandMap({ initialUlpin, onParcelSelect }: LandMapProps) 
     }
   };
 
-  // Zoom to District
+  // Zoom to District or Specific Area
   const handleZoomDistrict = (district: string) => {
-    setSelectedDistrict(district);
+    setSelectedDistrict(district === 'Konnur' || district === 'Demo Village' ? 'ALL' : district);
     if (!mapInstanceRef.current) return;
     if (district === 'Belagavi') mapInstanceRef.current.flyTo([15.8497, 74.4977], 15);
     else if (district === 'Mysuru') mapInstanceRef.current.flyTo([12.2958, 76.6394], 15);
     else if (district === 'Dharwad') mapInstanceRef.current.flyTo([15.4589, 75.0078], 15);
+    else if (district === 'Konnur') mapInstanceRef.current.flyTo([15.8495, 74.5002], 16);
+    else if (district === 'Demo Village') mapInstanceRef.current.flyTo([15.8496, 74.4973], 16);
     else mapInstanceRef.current.flyTo([14.5, 75.5], 7);
   };
 
@@ -575,32 +640,106 @@ export default function LandMap({ initialUlpin, onParcelSelect }: LandMapProps) 
           </button>
         </div>
 
-        {/* Search Box */}
-        <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+        {/* Search Box - Find particular area with name or number */}
+        <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700 relative">
           <form onSubmit={handleSearch} className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
             <input
               type="text"
-              placeholder="Search ULPIN, Survey #, Owner..."
+              placeholder="Find area by name or number..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              onFocus={() => setShowSuggestions(true)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setShowSuggestions(true);
+              }}
+              className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg pl-9 pr-8 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setShowSuggestions(false);
+                }}
+                className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-white text-xs font-bold"
+              >
+                &times;
+              </button>
+            )}
           </form>
 
-          {/* Quick District Filter Chips */}
-          <div className="flex items-center gap-1.5 mt-2">
-            {['Belagavi', 'Mysuru', 'Dharwad', 'ALL'].map((d) => (
+          {/* Autocomplete Suggestions Dropdown */}
+          {showSuggestions && searchSuggestions.length > 0 && (
+            <div className="absolute left-3 right-3 mt-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="p-2 bg-slate-50 dark:bg-slate-800/80 text-[10px] uppercase font-bold text-slate-500 flex justify-between items-center">
+                <span>Matching Areas & Numbers ({searchSuggestions.length})</span>
+                <span className="text-[9px] text-blue-500">Click to locate</span>
+              </div>
+              {searchSuggestions.map((feature: any) => {
+                const p = feature.properties || {};
+                const q = searchQuery.toLowerCase();
+                const matchedOn = p.village?.toLowerCase().includes(q)
+                  ? `Area: ${p.village}`
+                  : p.taluk?.toLowerCase().includes(q)
+                  ? `Taluk: ${p.taluk}`
+                  : p.surveyNo?.toLowerCase().includes(q)
+                  ? `Survey #: ${p.surveyNo}`
+                  : p.ulpin?.toLowerCase().includes(q)
+                  ? `ULPIN: ${p.ulpin}`
+                  : `Owner: ${p.owner}`;
+                const hasConflict = p.overlap || p.status === 'DISPUTED' || p.status === 'RESTRICTED';
+
+                return (
+                  <button
+                    key={p.ulpin}
+                    type="button"
+                    onClick={() => handleSelectSuggestion(feature)}
+                    className="w-full text-left p-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors flex items-start justify-between gap-2 text-xs"
+                  >
+                    <div>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="font-mono font-bold text-blue-600 dark:text-blue-400 text-xs">
+                          {p.ulpin}
+                        </span>
+                        <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
+                          {matchedOn}
+                        </span>
+                        {hasConflict && (
+                          <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-red-600 text-white">
+                            NOT FOR SALE
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                        Survey No. <strong className="text-slate-800 dark:text-slate-200">{p.surveyNo}</strong> • {p.village}, {p.district}
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                        ₹{((p.currentPrice || p.area * 1800000) / 100000).toFixed(1)}L
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Quick Area Filter Chips */}
+          <div className="flex items-center gap-1.5 mt-2 flex-wrap">
+            {['Belagavi', 'Mysuru', 'Dharwad', 'Konnur', 'ALL'].map((d) => (
               <button
                 key={d}
+                type="button"
                 onClick={() => handleZoomDistrict(d)}
-                className={`px-2 py-1 rounded text-[11px] font-semibold transition-colors ${
+                className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors ${
                   selectedDistrict === d
                     ? 'bg-blue-600 text-white shadow-sm'
                     : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300'
                 }`}
               >
-                {d}
+                {d === 'ALL' ? 'All Areas' : d}
               </button>
             ))}
           </div>
@@ -618,13 +757,72 @@ export default function LandMap({ initialUlpin, onParcelSelect }: LandMapProps) 
                   </span>
                   <span
                     className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      selectedParcel.riskLevel === 'CRITICAL' || selectedParcel.riskLevel === 'HIGH'
+                      selectedParcel.overlap || selectedParcel.status === 'DISPUTED' || selectedParcel.status === 'RESTRICTED'
+                        ? 'bg-red-600 text-white animate-pulse'
+                        : selectedParcel.riskLevel === 'CRITICAL' || selectedParcel.riskLevel === 'HIGH'
                         ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400'
                         : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-400'
                     }`}
                   >
-                    {selectedParcel.status || 'Verified'}
+                    {selectedParcel.overlap || selectedParcel.status === 'DISPUTED' || selectedParcel.status === 'RESTRICTED'
+                      ? '⛔ NOT FOR SALE'
+                      : selectedParcel.status || 'Verified'}
                   </span>
+                </div>
+
+                {/* 1. NOT FOR SALE ALERT FOR CONFLICT LAND */}
+                {(selectedParcel.overlap || selectedParcel.status === 'DISPUTED' || selectedParcel.status === 'RESTRICTED' || selectedParcel.hasBoundaryOverlap) && (
+                  <div className="bg-red-50 dark:bg-red-950/60 border-2 border-red-500 rounded-xl p-3 space-y-2 text-xs">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1.5 font-black text-red-700 dark:text-red-400">
+                        <AlertOctagon className="w-4 h-4 text-red-600 shrink-0" />
+                        <span className="uppercase tracking-wider">NOT FOR SALE</span>
+                      </div>
+                      <span className="text-[10px] font-bold text-red-600 dark:text-red-300 bg-red-100 dark:bg-red-900/40 px-2 py-0.5 rounded">
+                        Active Conflict
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
+                      <strong>Conflict Notice:</strong> This land parcel is involved in an active boundary dispute or ownership conflict. Under Section 67 &amp; 192A of the Karnataka Land Revenue Act, registration of sale deeds, mutations, or financial mortgages is prohibited until legal dispute settlement.
+                    </p>
+                    <div className="p-2 bg-white dark:bg-slate-900 rounded-lg border border-red-200 dark:border-red-900/50 text-[10px] space-y-1">
+                      <div><strong>Conflict Reason:</strong> {selectedParcel.overlap ? 'Contiguous Boundary Overlap (~12.5 sq.m with adjacent survey polygon)' : selectedParcel.status === 'DISPUTED' ? 'Revenue Court Title Dispute Docket Pending' : 'Cadastral Boundary Scrutiny'}</div>
+                      <div><strong>Transaction Status:</strong> <span className="font-bold text-red-600">STRICTLY BARRED (NOT FOR SALE)</span></div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 2. CURRENT LAND VALUATION & PRICE */}
+                <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 rounded-xl p-3 space-y-2 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                      <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
+                      Current Land Market Price
+                    </span>
+                    <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">
+                      Valuation
+                    </span>
+                  </div>
+                  <div className="flex items-baseline justify-between pt-0.5">
+                    <span className="text-slate-500 text-[11px]">Total Current Price:</span>
+                    <span className="font-mono text-base font-extrabold text-emerald-700 dark:text-emerald-300">
+                      ₹{(selectedParcel.currentPrice || Math.round(selectedParcel.area * (selectedParcel.ratePerAcre || 1800000))).toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-[10px] text-slate-600 dark:text-slate-400 pt-2 border-t border-emerald-200 dark:border-emerald-900/50">
+                    <div>
+                      <span className="text-slate-400 block">Market Rate:</span>
+                      <span className="font-bold text-slate-800 dark:text-slate-200">
+                        ₹{(selectedParcel.ratePerAcre || 1800000).toLocaleString('en-IN')} / Acre
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-slate-400 block">Govt Guidance:</span>
+                      <span className="font-bold text-slate-800 dark:text-slate-200">
+                        ₹{(selectedParcel.guidanceValue || 1600000).toLocaleString('en-IN')} / Acre
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs">

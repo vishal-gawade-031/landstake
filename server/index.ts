@@ -133,7 +133,7 @@ app.get('/api/parcels', async (req: Request, res: Response) => {
 // GET /api/parcels/:ulpin
 app.get('/api/parcels/:ulpin', async (req: Request, res: Response) => {
   try {
-    const { ulpin } = req.params;
+    const ulpin = req.params.ulpin as string;
     const parcel = await prisma.parcel.findUnique({
       where: { ulpin },
       include: {
@@ -163,55 +163,64 @@ app.get('/api/parcels/:ulpin', async (req: Request, res: Response) => {
 
 // GET /api/parcels/:ulpin/ownership
 app.get('/api/parcels/:ulpin/ownership', async (req: Request, res: Response) => {
-  const records = await prisma.ownershipRecord.findMany({ where: { parcelUlpin: req.params.ulpin } });
+  const ulpin = req.params.ulpin as string;
+  const records = await prisma.ownershipRecord.findMany({ where: { parcelUlpin: ulpin } });
   sendResponse(res, true, records, 'Ownership records retrieved');
 });
 
 // GET /api/parcels/:ulpin/ror
 app.get('/api/parcels/:ulpin/ror', async (req: Request, res: Response) => {
-  const records = await prisma.rorRecord.findMany({ where: { parcelUlpin: req.params.ulpin } });
+  const ulpin = req.params.ulpin as string;
+  const records = await prisma.rorRecord.findMany({ where: { parcelUlpin: ulpin } });
   sendResponse(res, true, records, 'RoR records retrieved');
 });
 
 // GET /api/parcels/:ulpin/registration
 app.get('/api/parcels/:ulpin/registration', async (req: Request, res: Response) => {
-  const records = await prisma.registration.findMany({ where: { parcelUlpin: req.params.ulpin } });
+  const ulpin = req.params.ulpin as string;
+  const records = await prisma.registration.findMany({ where: { parcelUlpin: ulpin } });
   sendResponse(res, true, records, 'Registration records retrieved');
 });
 
 // GET /api/parcels/:ulpin/encumbrance
 app.get('/api/parcels/:ulpin/encumbrance', async (req: Request, res: Response) => {
-  const encumbrances = await prisma.encumbrance.findMany({ where: { parcelUlpin: req.params.ulpin } });
+  const ulpin = req.params.ulpin as string;
+  const encumbrances = await prisma.encumbrance.findMany({ where: { parcelUlpin: ulpin } });
   sendResponse(res, true, encumbrances, 'Encumbrance records retrieved');
 });
 
 // GET /api/parcels/:ulpin/land-use
 app.get('/api/parcels/:ulpin/land-use', async (req: Request, res: Response) => {
-  const records = await prisma.landUse.findMany({ where: { parcelUlpin: req.params.ulpin } });
+  const ulpin = req.params.ulpin as string;
+  const records = await prisma.landUse.findMany({ where: { parcelUlpin: ulpin } });
   sendResponse(res, true, records, 'Land use records retrieved');
 });
 
 // GET /api/parcels/:ulpin/building
 app.get('/api/parcels/:ulpin/building', async (req: Request, res: Response) => {
-  const records = await prisma.buildingPermission.findMany({ where: { parcelUlpin: req.params.ulpin } });
+  const ulpin = req.params.ulpin as string;
+  const records = await prisma.buildingPermission.findMany({ where: { parcelUlpin: ulpin } });
   sendResponse(res, true, records, 'Building permissions retrieved');
 });
 
 // GET /api/parcels/:ulpin/tax
 app.get('/api/parcels/:ulpin/tax', async (req: Request, res: Response) => {
-  const records = await prisma.propertyTax.findMany({ where: { parcelUlpin: req.params.ulpin } });
+  const ulpin = req.params.ulpin as string;
+  const records = await prisma.propertyTax.findMany({ where: { parcelUlpin: ulpin } });
   sendResponse(res, true, records, 'Tax records retrieved');
 });
 
 // GET /api/parcels/:ulpin/restrictions
 app.get('/api/parcels/:ulpin/restrictions', async (req: Request, res: Response) => {
-  const records = await prisma.restriction.findMany({ where: { parcelUlpin: req.params.ulpin } });
+  const ulpin = req.params.ulpin as string;
+  const records = await prisma.restriction.findMany({ where: { parcelUlpin: ulpin } });
   sendResponse(res, true, records, 'Restrictions retrieved');
 });
 
 // GET /api/parcels/:ulpin/utilities
 app.get('/api/parcels/:ulpin/utilities', async (req: Request, res: Response) => {
-  const records = await prisma.utility.findMany({ where: { parcelUlpin: req.params.ulpin } });
+  const ulpin = req.params.ulpin as string;
+  const records = await prisma.utility.findMany({ where: { parcelUlpin: ulpin } });
   sendResponse(res, true, records, 'Utilities retrieved');
 });
 
@@ -259,8 +268,9 @@ app.post('/api/service-requests', requireAuth(), async (req: Request, res: Respo
 
 app.patch('/api/service-requests/:id/status', requireAuth(['ADMIN', 'OFFICER']), async (req: Request, res: Response) => {
   const { status, remarks } = req.body;
+  const requestId = req.params.id as string;
   const updated = await prisma.serviceRequest.update({
-    where: { requestNumber: req.params.id },
+    where: { requestNumber: requestId },
     data: { status, remarks },
   });
   sendResponse(res, true, updated, `Status updated to ${status}`);
@@ -308,8 +318,9 @@ app.get('/api/fraud-alerts', requireAuth(['ADMIN', 'OFFICER']), async (req: Requ
 
 app.patch('/api/fraud-alerts/:id', requireAuth(['ADMIN', 'OFFICER']), async (req: Request, res: Response) => {
   const { status, remarks } = req.body;
+  const alertId = req.params.id as string;
   const updated = await prisma.fraudAlert.update({
-    where: { alertNumber: req.params.id },
+    where: { alertNumber: alertId },
     data: { status, remarks, ...(status === 'RESOLVED' ? { resolvedAt: new Date() } : {}) },
   });
   sendResponse(res, true, updated, `Conflict alert updated to ${status}`);

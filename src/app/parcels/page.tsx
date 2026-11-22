@@ -20,6 +20,8 @@ import {
   TreePine,
   Briefcase,
   Factory,
+  DollarSign,
+  AlertOctagon,
 } from 'lucide-react';
 import { generateLandCardPdf } from '@/lib/generateLandCardPdf';
 
@@ -40,6 +42,10 @@ interface ParcelItem {
   centroidLng: number;
   riskScore: number;
   riskLevel: string;
+  currentPrice?: number;
+  ratePerAcre?: number;
+  guidanceValue?: number;
+  hasBoundaryOverlap?: boolean;
   ownershipRecords?: Array<{ ownerName: string }>;
   registrations?: Array<{ transactionStatus: string }>;
   encumbrances?: Array<{ status: string }>;
@@ -77,17 +83,24 @@ export default function ParcelsDirectoryPage() {
   const filteredParcels = useMemo(() => {
     return parcels.filter((p) => {
       const owner = p.ownershipRecords?.[0]?.ownerName || '';
+      const isConflict = p.status === 'DISPUTED' || p.status === 'RESTRICTED' || p.hasBoundaryOverlap;
       const matchesSearch =
         p.ulpin.toLowerCase().includes(search.toLowerCase()) ||
         p.surveyNo.toLowerCase().includes(search.toLowerCase()) ||
         p.village.toLowerCase().includes(search.toLowerCase()) ||
         p.taluk.toLowerCase().includes(search.toLowerCase()) ||
         p.district.toLowerCase().includes(search.toLowerCase()) ||
+        p.landUse.toLowerCase().includes(search.toLowerCase()) ||
         owner.toLowerCase().includes(search.toLowerCase());
 
       const matchesDistrict = selectedDistrict === 'ALL' || p.district.toLowerCase() === selectedDistrict.toLowerCase();
       const matchesLandUse = selectedLandUse === 'ALL' || p.landUse.toLowerCase() === selectedLandUse.toLowerCase();
-      const matchesStatus = selectedStatus === 'ALL' || p.status.toUpperCase() === selectedStatus.toUpperCase();
+      const matchesStatus =
+        selectedStatus === 'ALL'
+          ? true
+          : selectedStatus === 'NOT_FOR_SALE'
+          ? isConflict
+          : p.status.toUpperCase() === selectedStatus.toUpperCase();
       const matchesRisk = selectedRisk === 'ALL' || p.riskLevel.toUpperCase() === selectedRisk.toUpperCase();
 
       return matchesSearch && matchesDistrict && matchesLandUse && matchesStatus && matchesRisk;
@@ -97,7 +110,7 @@ export default function ParcelsDirectoryPage() {
   const stats = useMemo(() => {
     const total = parcels.length;
     const verified = parcels.filter((p) => p.status === 'VERIFIED').length;
-    const disputed = parcels.filter((p) => p.status === 'DISPUTED').length;
+    const disputed = parcels.filter((p) => p.status === 'DISPUTED' || p.hasBoundaryOverlap).length;
     const highRisk = parcels.filter((p) => p.riskLevel === 'HIGH' || p.riskLevel === 'CRITICAL').length;
     return { total, verified, disputed, highRisk };
   }, [parcels]);
@@ -186,6 +199,7 @@ export default function ParcelsDirectoryPage() {
                 className="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none"
               >
                 <option value="ALL">All Statuses</option>
+                <option value="NOT_FOR_SALE">⛔ Not For Sale (Conflict)</option>
                 <option value="VERIFIED">Verified</option>
                 <option value="PENDING_VERIFICATION">Pending</option>
                 <option value="DISPUTED">Disputed</option>
@@ -249,12 +263,15 @@ export default function ParcelsDirectoryPage() {
             {filteredParcels.map((parcel) => {
               const owner = parcel.ownershipRecords?.[0]?.ownerName || 'State Land Registry';
               const isAnushri = owner.toLowerCase().includes('anushri');
+              const isConflict = parcel.status === 'DISPUTED' || parcel.status === 'RESTRICTED' || !!parcel.hasBoundaryOverlap;
 
               return (
                 <div
                   key={parcel.id}
                   className={`bg-white dark:bg-slate-900 rounded-2xl p-5 border transition-all hover:shadow-lg flex flex-col justify-between ${
-                    isAnushri
+                    isConflict
+                      ? 'border-red-400 dark:border-red-800 ring-1 ring-red-400/30'
+                      : isAnushri
                       ? 'border-blue-500/70 shadow-blue-500/10 dark:border-blue-400/60 ring-1 ring-blue-500/30'
                       : 'border-slate-200 dark:border-slate-800'
                   }`}
@@ -264,18 +281,34 @@ export default function ParcelsDirectoryPage() {
                       <span className="font-mono text-xs font-bold text-blue-600 dark:text-blue-400 truncate">
                         {parcel.ulpin}
                       </span>
-                      <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase ${
-                          parcel.status === 'VERIFIED'
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400'
-                            : parcel.status === 'DISPUTED'
-                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400'
-                            : 'bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-400'
-                        }`}
-                      >
-                        {parcel.status}
-                      </span>
+                      {isConflict ? (
+                        <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wide uppercase bg-red-600 text-white shadow-xs">
+                          ⛔ NOT FOR SALE
+                        </span>
+                      ) : (
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase ${
+                            parcel.status === 'VERIFIED'
+                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400'
+                              : 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300'
+                          }`}
+                        >
+                          {parcel.status}
+                        </span>
+                      )}
                     </div>
+
+                    {isConflict && (
+                      <div className="bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-900/60 rounded-xl p-2.5 text-xs text-red-700 dark:text-red-400 space-y-1">
+                        <div className="flex items-center gap-1.5 font-black uppercase text-[11px] tracking-wide text-red-800 dark:text-red-300">
+                          <AlertOctagon className="w-3.5 h-3.5 text-red-600 flex-shrink-0" />
+                          <span>⛔ NOT FOR SALE — CONFLICT LAND</span>
+                        </div>
+                        <p className="text-[10px] leading-tight text-red-600/90 dark:text-red-400/90 font-medium">
+                          Land under legal dispute/boundary conflict. Commercial sale, deed registration, mutation & bank lien barred under Sec 67 & 192A KLR Act.
+                        </p>
+                      </div>
+                    )}
 
                     <div className="space-y-1">
                       <p className="text-sm font-bold text-slate-900 dark:text-white flex items-center justify-between">
@@ -293,6 +326,15 @@ export default function ParcelsDirectoryPage() {
                           }`}
                         >
                           {owner}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-100 dark:border-slate-800">
+                        <span className="text-slate-500 font-medium">Current Price:</span>
+                        <span className="font-extrabold font-mono text-emerald-600 dark:text-emerald-400">
+                          ₹{((parcel.currentPrice || (parcel.area || 1) * 1800000)).toLocaleString('en-IN')}
+                          <span className="text-[10px] text-slate-400 font-normal ml-1">
+                            (₹{(((parcel.ratePerAcre || 1800000)) / 100000).toFixed(1)}L/ac)
+                          </span>
                         </span>
                       </div>
                     </div>
@@ -331,6 +373,10 @@ export default function ParcelsDirectoryPage() {
                           landUse: parcel.landUse,
                           ownerName: owner,
                           status: parcel.status,
+                          currentPrice: parcel.currentPrice,
+                          ratePerAcre: parcel.ratePerAcre,
+                          guidanceValue: parcel.guidanceValue,
+                          hasBoundaryOverlap: parcel.hasBoundaryOverlap,
                           registrationStatus: parcel.registrations?.[0]?.transactionStatus || 'COMPLETED',
                           encumbranceStatus: parcel.encumbrances?.[0]?.status || 'NONE',
                           taxStatus: parcel.propertyTaxes?.[0]?.paymentStatus || 'PAID',
@@ -377,6 +423,7 @@ export default function ParcelsDirectoryPage() {
                   <th className="py-3 px-4">Survey No</th>
                   <th className="py-3 px-4">Location</th>
                   <th className="py-3 px-4">Extent (Acres)</th>
+                  <th className="py-3 px-4">Current Price</th>
                   <th className="py-3 px-4">Landholder</th>
                   <th className="py-3 px-4">Land Use</th>
                   <th className="py-3 px-4">Status</th>
@@ -388,12 +435,17 @@ export default function ParcelsDirectoryPage() {
                 {filteredParcels.map((parcel) => {
                   const owner = parcel.ownershipRecords?.[0]?.ownerName || 'State Land Registry';
                   const isAnushri = owner.toLowerCase().includes('anushri');
+                  const isConflict = parcel.status === 'DISPUTED' || parcel.status === 'RESTRICTED' || !!parcel.hasBoundaryOverlap;
 
                   return (
                     <tr
                       key={parcel.id}
                       className={`hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors ${
-                        isAnushri ? 'bg-blue-50/40 dark:bg-blue-950/20' : ''
+                        isConflict
+                          ? 'bg-red-50/30 dark:bg-red-950/20'
+                          : isAnushri
+                          ? 'bg-blue-50/40 dark:bg-blue-950/20'
+                          : ''
                       }`}
                     >
                       <td className="py-3 px-4 font-mono font-bold text-blue-600 dark:text-blue-400">
@@ -408,6 +460,12 @@ export default function ParcelsDirectoryPage() {
                       <td className="py-3 px-4 text-slate-800 dark:text-slate-200">
                         {parcel.area} Ac
                       </td>
+                      <td className="py-3 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                        ₹{((parcel.currentPrice || (parcel.area || 1) * 1800000)).toLocaleString('en-IN')}
+                        <div className="text-[10px] text-slate-400 font-normal">
+                          ₹{(((parcel.ratePerAcre || 1800000)) / 100000).toFixed(1)}L/ac
+                        </div>
+                      </td>
                       <td
                         className={`py-3 px-4 font-semibold ${
                           isAnushri ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-800 dark:text-slate-200'
@@ -419,17 +477,27 @@ export default function ParcelsDirectoryPage() {
                         {parcel.landUse}
                       </td>
                       <td className="py-3 px-4">
-                        <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                            parcel.status === 'VERIFIED'
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400'
-                              : parcel.status === 'DISPUTED'
-                              ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400'
-                              : 'bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-400'
-                          }`}
-                        >
-                          {parcel.status}
-                        </span>
+                        {isConflict ? (
+                          <div className="space-y-1">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-red-600 text-white flex items-center gap-1 w-fit shadow-xs">
+                              <AlertOctagon className="w-3 h-3" />
+                              NOT FOR SALE
+                            </span>
+                            <span className="text-[10px] font-semibold text-red-600 block">
+                              {parcel.status}
+                            </span>
+                          </div>
+                        ) : (
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                              parcel.status === 'VERIFIED'
+                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400'
+                                : 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300'
+                            }`}
+                          >
+                            {parcel.status}
+                          </span>
+                        )}
                       </td>
                       <td className="py-3 px-4 font-bold">
                         <span

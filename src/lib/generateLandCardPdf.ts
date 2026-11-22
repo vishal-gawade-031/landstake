@@ -20,6 +20,10 @@ export interface LandCardData {
   centroidLng?: number;
   riskScore?: number;
   riskLevel?: string;
+  currentPrice?: number;
+  ratePerAcre?: number;
+  guidanceValue?: number;
+  hasBoundaryOverlap?: boolean;
 }
 
 export async function generateLandCardPdf(parcel: LandCardData, openInNewTab = false) {
@@ -44,6 +48,15 @@ export async function generateLandCardPdf(parcel: LandCardData, openInNewTab = f
     const status = parcel.status || 'VERIFIED';
     const riskScore = typeof parcel.riskScore === 'number' ? parcel.riskScore : 15;
     const riskLevel = parcel.riskLevel || 'LOW';
+    const isConflict =
+      status === 'DISPUTED' ||
+      status === 'RESTRICTED' ||
+      !!parcel.hasBoundaryOverlap ||
+      riskScore > 60 ||
+      riskLevel === 'CRITICAL';
+    const currentPrice = parcel.currentPrice || area * 1800000;
+    const ratePerAcre = parcel.ratePerAcre || 1800000;
+    const guidanceValue = parcel.guidanceValue || 1600000;
 
     const verifyUrl = typeof window !== 'undefined'
       ? `${window.location.origin}/verify/${ulpin}`
@@ -84,12 +97,21 @@ export async function generateLandCardPdf(parcel: LandCardData, openInNewTab = f
     doc.text('PARCEL INFORMATION CARD (ULPIN CADASTRE)', 15, 26);
 
     // Status Badge on Header
-    doc.setFillColor(37, 99, 235);
-    doc.roundedRect(pageWidth - 65, 10, 50, 10, 2, 2, 'F');
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(9);
-    doc.setFont('helvetica', 'bold');
-    doc.text(`STATUS: ${status}`, pageWidth - 60, 16.5);
+    if (isConflict) {
+      doc.setFillColor(220, 38, 38); // red-600
+      doc.roundedRect(pageWidth - 72, 10, 58, 10, 2, 2, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'bold');
+      doc.text('STATUS: NOT FOR SALE', pageWidth - 69, 16.5);
+    } else {
+      doc.setFillColor(37, 99, 235);
+      doc.roundedRect(pageWidth - 65, 10, 50, 10, 2, 2, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'bold');
+      doc.text(`STATUS: ${status}`, pageWidth - 60, 16.5);
+    }
 
     // Verification QR Code
     if (qrDataUrl) {
@@ -143,30 +165,45 @@ export async function generateLandCardPdf(parcel: LandCardData, openInNewTab = f
     doc.setTextColor(15, 23, 42);
     doc.text(`${village}, ${taluk}, ${district}`, 40, 76);
 
-    // Administrative & Legal Details Table
+    // Conflict Alert Box
     let y = 88;
+    if (isConflict) {
+      doc.setFillColor(254, 242, 242);
+      doc.setDrawColor(220, 38, 38);
+      doc.roundedRect(14, 85, pageWidth - 28, 13, 1.5, 1.5, 'FD');
+      doc.setTextColor(185, 28, 28);
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'bold');
+      doc.text('⛔ NOT FOR SALE — LAND UNDER LEGAL DISPUTE / BOUNDARY CONFLICT', 18, 90);
+      doc.setFontSize(6.8);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(153, 27, 27);
+      doc.text('Commercial transfer, mutation, sale deeds, and bank encumbrances barred under Sec 67 & 192A KLR Act.', 18, 95);
+      y = 101;
+    }
+
     const drawRow = (label: string, value: string, isHeader = false) => {
       if (isHeader) {
         doc.setFillColor(241, 245, 249);
-        doc.rect(14, y, pageWidth - 28, 7, 'F');
+        doc.rect(14, y, pageWidth - 28, 6.5, 'F');
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
+        doc.setFontSize(8.5);
         doc.setTextColor(15, 23, 42);
-        doc.text(label, 18, y + 5);
-        y += 8;
+        doc.text(label, 18, y + 4.5);
+        y += 7.5;
       } else {
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.5);
+        doc.setFontSize(8);
         doc.setTextColor(100, 116, 139);
-        doc.text(label, 18, y + 4.5);
+        doc.text(label, 18, y + 4);
 
         doc.setFont('helvetica', 'bold');
         doc.setTextColor(30, 41, 59);
-        doc.text(value, 75, y + 4.5);
+        doc.text(value, 75, y + 4);
 
         doc.setDrawColor(241, 245, 249);
-        doc.line(14, y + 6.5, pageWidth - 14, y + 6.5);
-        y += 7;
+        doc.line(14, y + 5.5, pageWidth - 14, y + 5.5);
+        y += 6;
       }
     };
 
@@ -175,13 +212,13 @@ export async function generateLandCardPdf(parcel: LandCardData, openInNewTab = f
     drawRow('Ownership Nature', 'Individual Freehold Holding');
     drawRow('RoR Khata Reference', `KHT-${(village.substring(0, 3) || 'VIL').toUpperCase()}-104`);
     drawRow('Land Classification', landUse);
-    y += 2;
+    y += 1.5;
 
     drawRow('3. REGISTRATION & ENCUMBRANCE STATUS', '', true);
     drawRow('Deed Registration Status', parcel.registrationStatus || 'COMPLETED');
     drawRow('Financial Encumbrance', parcel.encumbranceStatus === 'ACTIVE' ? 'Active Bank Charge Attached' : 'Nil (Form 15 Non-Encumbrance)');
     drawRow('Property Tax Assessment', parcel.taxStatus || 'PAID (Current Fiscal Year)');
-    y += 2;
+    y += 1.5;
 
     drawRow('4. GIS SPATIAL VERIFICATION & RISK AUDIT', '', true);
     drawRow(
@@ -191,8 +228,14 @@ export async function generateLandCardPdf(parcel: LandCardData, openInNewTab = f
       } E`
     );
     drawRow('Risk Index Engine', `${riskScore} / 100 (${riskLevel})`);
-    drawRow('Boundary Overlap Status', riskScore > 50 ? 'Potential Spatial Conflict Flagged' : 'Verified Contiguous Clear Boundary');
-    y += 4;
+    drawRow('Boundary Overlap Status', riskScore > 50 || parcel.hasBoundaryOverlap ? 'Potential Spatial Conflict Flagged' : 'Verified Contiguous Clear Boundary');
+    y += 1.5;
+
+    drawRow('5. CURRENT VALUATION & GUIDANCE VALUE', '', true);
+    drawRow('Current Market Valuation', `INR ${currentPrice.toLocaleString('en-IN')} (@ INR ${ratePerAcre.toLocaleString('en-IN')} / Acre)`);
+    drawRow('Govt Guidance Value', `INR ${(guidanceValue * area).toLocaleString('en-IN')} (@ INR ${guidanceValue.toLocaleString('en-IN')} / Acre)`);
+    drawRow('Transfer Permissibility', isConflict ? 'STRICTLY BARRED (NOT FOR SALE — CONFLICT RECORDED)' : 'Permitted for Legal Conveyance');
+    y += 3;
 
     // Verification Stamp Box
     doc.setDrawColor(148, 163, 184);

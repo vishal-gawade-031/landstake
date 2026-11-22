@@ -2,8 +2,9 @@ import { NextRequest } from 'next/server';
 import prisma from '@/lib/prisma';
 import { apiSuccess, apiError } from '@/lib/apiResponse';
 import { RiskEngine } from '@/services/riskEngine';
-
 import { getUserFromRequest } from '@/lib/auth';
+import fs from 'fs';
+import path from 'path';
 
 export async function GET(
   req: NextRequest,
@@ -75,5 +76,96 @@ export async function GET(
   } catch (error: any) {
     console.error('Error retrieving parcel:', error);
     return apiError('Failed to fetch parcel', 500);
+  }
+}
+
+export async function PATCH(
+  req: NextRequest,
+  { params }: { params: Promise<{ ulpin: string }> }
+) {
+  try {
+    const { ulpin } = await params;
+    const body = await req.json();
+    const { currentPrice, ratePerAcre, guidanceValue, remarks } = body;
+
+    const existing = await prisma.parcel.findUnique({ where: { ulpin } });
+    if (!existing) {
+      return apiError(`No parcel found for ULPIN: ${ulpin}`, 404);
+    }
+
+    const newCurrentPrice = currentPrice !== undefined ? parseFloat(currentPrice) : (existing.currentPrice ?? 4500000);
+    const newRatePerAcre = ratePerAcre !== undefined ? parseFloat(ratePerAcre) : (existing.ratePerAcre ?? 1800000);
+    const newGuidance = guidanceValue !== undefined ? parseFloat(guidanceValue) : (existing.guidanceValue ?? 1600000);
+
+    const updated = await prisma.parcel.update({
+      where: { ulpin },
+      data: {
+        currentPrice: newCurrentPrice,
+        ratePerAcre: newRatePerAcre,
+        guidanceValue: newGuidance,
+      },
+      include: {
+        ownershipRecords: true,
+        rorRecords: true,
+        registrations: true,
+        encumbrances: true,
+        mortgages: true,
+        landUseRecords: true,
+        buildingPermissions: true,
+        propertyTaxes: true,
+        restrictions: true,
+        utilities: true,
+        disputes: true,
+        documents: true,
+        fraudAlerts: true,
+      },
+    });
+
+    // Update in parcels.geojson if file exists to keep GIS map synced
+    try {
+      const geojsonPath = path.join(process.cwd(), 'data', 'geojson', 'parcels.geojson');
+      if (fs.existsSync(geojsonPath)) {
+        const raw = fs.readFileSync(geojsonPath, 'utf8');
+        const geo = JSON.parse(raw);
+        let found = false;
+        for (const feature of geo.features) {
+          if (feature.properties?.ulpin === ulpin) {
+            feature.properties.currentPrice = newCurrentPrice;
+            feature.properties.ratePerAcre = newRatePerAcre;
+            feature.properties.guidanceValue = newGuidance;
+            found = true;
+            break;
+          }
+        }
+        if (found) {
+          fs.writeFileSync(geojsonPath, JSON.stringify(geo, null, 2), 'utf8');
+        }
+      }
+    } catch (geoErr) {
+      console.warn('Failed to sync parcels.geojson:', geoErr);
+    }
+
+    // Add Audit Log
+    try {
+      const user = getUserFromRequest(req);
+      await prisma.auditLog.create({
+        data: {
+          action: 'PARCEL_UPDATED',
+          entityType: 'PARCEL_PRICE',
+          entityId: ulpin,
+          parcelUlpin: ulpin,
+          performedBy: user?.name || 'Revenue Officer / Valuer',
+          userRole: user?.role || 'CITIZEN',
+          details: `Current land valuation updated to ₹${newCurrentPrice?.toLocaleString('en-IN')}${remarks ? ` (${remarks})` : ''}`,
+        },
+      });
+    } catch (auditErr) {
+      console.warn('Failed to create audit log:', auditErr);
+    }
+
+    return apiSuccess(updated, 'Current land price updated successfully');
+  } catch (error: any) {
+    console.error('Error updating parcel price:', error);
+    return apiError('Failed to update parcel price', 500);
   }
 }
