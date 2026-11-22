@@ -247,7 +247,7 @@ The entire application has been validated via automated browser testing across a
 |:---|:---|:---|:---|:---|
 | **Administrator** | `admin@landstack.demo` | `admin123` | Dr. Ramesh Narayan (IAS) — District Collector & Land Settlement Officer | `/admin` |
 | **Revenue Officer** | `officer@landstack.demo` | `officer123` | Shri Anand Kulkarni (KAS) — Tahasildar & Executive Magistrate | `/services` |
-| **Citizen** | `citizen@landstack.demo` | `citizen123` | Priyanka Patil — Registered Landholder / Khatadar | `/citizen` |
+| **Citizen** | `anushri@landstack.demo` / `citizen@landstack.demo` | `citizen123` | anushri — Registered Landholder / Khatadar | `/citizen` |
 
 *(Each role can be authenticated via the `/login` portal with 1-click or credentials, or switched seamlessly using the top navigation role switcher).*
 

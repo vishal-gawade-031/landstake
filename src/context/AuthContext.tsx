@@ -35,22 +35,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const savedUser = localStorage.getItem('landstack_user');
       const savedToken = localStorage.getItem('landstack_token');
       if (savedUser && savedToken) {
-        setUser(JSON.parse(savedUser));
+        const parsed = JSON.parse(savedUser);
+        // Ensure user name is anushri
+        if (parsed.role === 'CITIZEN' || parsed.role === 'ADMIN' || parsed.name === 'Priyanka Patil' || parsed.name === 'Dr. Ramesh Narayan (IAS)') {
+          parsed.name = 'anushri';
+          localStorage.setItem('landstack_user', JSON.stringify(parsed));
+        }
+        setUser(parsed);
         setToken(savedToken);
       } else {
-        // Default to Admin demo user for convenience during fresh evaluation
-        const defaultAdmin: User = {
-          id: 'demo-admin-id',
-          email: 'admin@landstack.demo',
-          name: 'Dr. Ramesh Narayan (IAS)',
-          role: 'ADMIN',
-          department: 'Revenue & Land Records Secretariat, Govt. of Karnataka',
-          phone: '+91 98450 00101',
+        // Default to anushri citizen landholder session
+        const defaultUser: User = {
+          id: 'usr-anushri',
+          email: 'anushri@landstack.demo',
+          name: 'anushri',
+          role: 'CITIZEN',
+          department: 'Karnataka Digital Landholder Cell',
+          phone: '+91 98450 00303',
         };
-        setUser(defaultAdmin);
-        setToken('demo-jwt-token');
-        localStorage.setItem('landstack_user', JSON.stringify(defaultAdmin));
-        localStorage.setItem('landstack_token', 'demo-jwt-token');
+        setUser(defaultUser);
+        setToken('demo-jwt-token-anushri');
+        localStorage.setItem('landstack_user', JSON.stringify(defaultUser));
+        localStorage.setItem('landstack_token', 'demo-jwt-token-anushri');
       }
     } catch (e) {
       console.error('Failed to parse saved user', e);
@@ -87,7 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const credentials = {
       ADMIN: { email: 'admin@landstack.demo', pass: 'admin123' },
       OFFICER: { email: 'officer@landstack.demo', pass: 'officer123' },
-      CITIZEN: { email: 'citizen@landstack.demo', pass: 'citizen123' },
+      CITIZEN: { email: 'anushri@landstack.demo', pass: 'citizen123' },
     }[role];
 
     const result = await loginWithCredentials(credentials.email, credentials.pass);
@@ -100,15 +106,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const login = (email: string, role: 'CITIZEN' | 'OFFICER' | 'ADMIN' = 'ADMIN') => {
-    let name = 'Dr. Ramesh Narayan (IAS)';
+    let name = 'anushri';
     let dept = 'Revenue & Land Records Secretariat';
 
     if (role === 'OFFICER') {
       name = 'Shri Anand Kulkarni (KAS)';
       dept = 'Taluk Revenue & Cadastral Cell';
     } else if (role === 'CITIZEN') {
-      name = 'Priyanka Patil';
+      name = 'anushri';
       dept = 'Public Citizen Portal';
+    } else if (role === 'ADMIN') {
+      name = 'anushri';
+      dept = 'Revenue & Land Records Secretariat, Govt. of Karnataka';
     }
 
     const newUser: User = {

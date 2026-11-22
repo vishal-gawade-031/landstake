@@ -46,7 +46,18 @@ async function main() {
     data: {
       email: 'admin@landstack.demo',
       password: hashedPasswordAdmin,
-      name: 'Dr. Ramesh Narayan (IAS)',
+      name: 'anushri',
+      phone: '+91 98450 00101',
+      role: 'ADMIN',
+      department: 'Revenue & Land Records Secretariat, Govt. of Karnataka',
+    },
+  });
+
+  await prisma.user.create({
+    data: {
+      email: 'anushri.admin@landstack.demo',
+      password: hashedPasswordAdmin,
+      name: 'anushri',
       phone: '+91 98450 00101',
       role: 'ADMIN',
       department: 'Revenue & Land Records Secretariat, Govt. of Karnataka',
@@ -68,17 +79,28 @@ async function main() {
     data: {
       email: 'citizen@landstack.demo',
       password: hashedPasswordCitizen,
-      name: 'Priyanka Patil',
+      name: 'anushri',
       phone: '+91 98450 00303',
       role: 'CITIZEN',
       department: 'General Public (Citizen Portal)',
     },
   });
 
+  const anushriUser = await prisma.user.create({
+    data: {
+      email: 'anushri@landstack.demo',
+      password: hashedPasswordCitizen,
+      name: 'anushri',
+      phone: '+91 98450 00303',
+      role: 'CITIZEN',
+      department: 'Karnataka Digital Landholder Cell',
+    },
+  });
+
   console.log('Created Demo Accounts:');
-  console.log('  Admin:   admin@landstack.demo   (password: admin123)');
-  console.log('  Officer: officer@landstack.demo (password: officer123)');
-  console.log('  Citizen: citizen@landstack.demo (password: citizen123)');
+  console.log('  Citizen (anushri): anushri@landstack.demo or citizen@landstack.demo (password: citizen123)');
+  console.log('  Officer:          officer@landstack.demo                         (password: officer123)');
+  console.log('  Admin (anushri):   admin@landstack.demo                           (password: admin123)');
 
   // 4. Generate & Seed Parcels
   const { parcels } = generateAllParcels();
@@ -303,81 +325,106 @@ async function main() {
     });
   }
 
-  // 5. Seed Disputes (at least 6 realistic disputes)
-  const disputedParcels = parcels.filter(p => p.hasOwnershipConflict || p.status === 'DISPUTED').slice(0, 8);
+  // 5. Seed Disputes (16 realistic disputes)
+  const disputedParcels = parcels.filter(p => p.hasOwnershipConflict || p.status === 'DISPUTED' || p.riskScore > 35).slice(0, 16);
+  const disputeTypes = [
+    'Boundary Demarcation & Encroachment',
+    'Ancestral Succession & Partition Claim',
+    'Registration Valuation Conflict',
+    'Adverse Possession Appeal',
+    'Mutation Khata Challenge',
+    'Right of Way / Cart Track Access Dispute',
+    'Survey Coordinate Discrepancy',
+    'Forest Buffer / Kharab Encroachment',
+  ];
   for (let idx = 0; idx < disputedParcels.length; idx++) {
     const dp = disputedParcels[idx];
+    const dType = disputeTypes[idx % disputeTypes.length];
     await prisma.dispute.create({
       data: {
         disputeNumber: `DIS-2026-${(1001 + idx).toString()}`,
         parcelUlpin: dp.ulpin,
         surveyNumber: dp.surveyNo,
-        citizenName: idx % 2 === 0 ? 'Shri Manjunath K. Gowda' : 'Smt. Shailaja B. Patil',
-        disputeType: idx % 3 === 0 ? 'Boundary Dispute' : (idx % 3 === 1 ? 'Ownership Dispute' : 'Registration Dispute'),
-        description: `Dispute filed regarding survey boundary demarcation and encroachment allegation on parcel ${dp.ulpin}.`,
-        assignedOfficer: 'Assistant Commissioner (Revenue Sub-Division)',
-        status: idx % 2 === 0 ? 'OPEN' : 'UNDER_INVESTIGATION',
-        remarks: 'Physical total station resurvey ordered by Tahasildar.',
+        citizenName: idx % 3 === 0 ? 'anushri' : (idx % 3 === 1 ? 'Shri Manjunath K. Gowda' : 'Smt. Shailaja B. Patil'),
+        disputeType: dType,
+        description: `Revenue petition filed regarding ${dType.toLowerCase()} on parcel ${dp.ulpin} in ${dp.village}, ${dp.taluk}. Field survey requested.`,
+        assignedOfficer: idx % 2 === 0 ? 'Assistant Commissioner (Revenue Sub-Division)' : 'Tahasildar & Executive Magistrate',
+        status: idx % 4 === 0 ? 'OPEN' : (idx % 4 === 1 ? 'UNDER_INVESTIGATION' : (idx % 4 === 2 ? 'HEARING_SCHEDULED' : 'RESOLVED')),
+        remarks: idx % 4 === 3 ? 'Physical total station resurvey completed; boundaries demarcated.' : 'Summons dispatched to adjacent cadastral landowners.',
       },
     });
   }
 
-  // 6. Seed Service Requests (8 realistic citizen requests)
+  // 6. Seed Service Requests (16 realistic citizen requests for anushri)
   const serviceTypes = [
-    'Ownership Verification',
-    'Land Record Information',
-    'Mutation Request',
-    'Encumbrance Information',
-    'Land Use Information',
-    'Building Permission Information',
-    'Property Tax Information',
-    'Dispute Submission',
+    'Ownership Verification & Certified Title',
+    'Digital Mutation Extract (RTC Form 16)',
+    'Boundary Demarcation & Total Station Resurvey',
+    'Tatkal Phodi & 11E Pre-Mutation Sketch',
+    'Section 95 Land Conversion (Agri to Non-Agri)',
+    'Encumbrance Certificate (Form 15 Search)',
+    'Property Tax Assessment & Khata Transfer',
+    'No Objection Certificate (NOC) Clearance',
   ];
-  for (let s = 0; s < 8; s++) {
-    const sp = parcels[s * 3];
+  const requestStatuses = ['SUBMITTED', 'UNDER_REVIEW', 'FIELD_INSPECTION', 'DOCUMENT_VERIFICATION', 'OFFICER_REVIEW', 'APPROVED', 'COMPLETED'];
+  for (let s = 0; s < 16; s++) {
+    const sp = parcels[(s * 4) % parcels.length];
+    const sType = serviceTypes[s % serviceTypes.length];
+    const sStatus = requestStatuses[s % requestStatuses.length];
     await prisma.serviceRequest.create({
       data: {
-        requestNumber: `REQ-2026-00000${s + 1}`,
+        requestNumber: `REQ-2026-0000${(s + 1).toString().padStart(2, '0')}`,
         parcelUlpin: sp.ulpin,
         citizenId: citizen.id,
-        citizenName: 'Priyanka Patil',
-        citizenEmail: 'citizen@landstack.demo',
+        citizenName: 'anushri',
+        citizenEmail: 'anushri@landstack.demo',
         citizenPhone: '+91 98450 00303',
-        serviceType: serviceTypes[s % serviceTypes.length],
-        status: s === 0 ? 'SUBMITTED' : (s === 1 ? 'UNDER_REVIEW' : (s === 2 ? 'DOCUMENT_VERIFICATION' : (s === 3 ? 'OFFICER_REVIEW' : 'COMPLETED'))),
-        remarks: s === 4 ? 'Verified against digital cadastral index and signed with DSC.' : 'Documents uploaded by applicant pending inspection.',
+        serviceType: sType,
+        status: sStatus,
+        remarks: sStatus === 'COMPLETED'
+          ? 'Digitally authenticated by Tahasildar with cryptographic DSC seal.'
+          : (sStatus === 'OFFICER_REVIEW'
+            ? 'Field surveyor inspection report submitted to Revenue Officer.'
+            : 'Application documentation successfully queued for cadastral verification.'),
         assignedOfficer: 'Shri Anand Kulkarni (KAS)',
       },
     });
   }
 
-  // 7. Seed Fraud Alerts / Potential Data Conflicts
-  const conflictParcels = parcels.filter(p => p.riskScore > 40).slice(0, 10);
+  // 7. Seed Fraud Alerts / Potential Data Conflicts (18 comprehensive alerts)
+  const conflictParcels = parcels.filter(p => p.riskScore > 30).slice(0, 18);
   for (let f = 0; f < conflictParcels.length; f++) {
     const cp = conflictParcels[f];
+    const cType = cp.hasBoundaryOverlap
+      ? 'Boundary Overlap'
+      : (cp.hasAreaMismatch
+        ? 'Area Mismatch'
+        : (cp.hasOwnershipConflict ? 'Ownership Conflict' : (cp.hasRegistrationConflict ? 'Registration Conflict' : 'Statutory Buffer Infringement')));
     await prisma.fraudAlert.create({
       data: {
         alertNumber: `ALR-2026-${(1001 + f).toString()}`,
         parcelUlpin: cp.ulpin,
-        conflictType: cp.hasBoundaryOverlap ? 'Boundary Overlap' : (cp.hasAreaMismatch ? 'Area Mismatch' : (cp.hasOwnershipConflict ? 'Ownership Conflict' : 'Registration Conflict')),
-        severity: cp.riskLevel,
-        reason: cp.riskReasons[0] || 'Anomaly detected during automated spatial-cadastral consistency check.',
-        detectedDate: '2026-02-14',
-        status: f === 0 ? 'OPEN' : (f === 1 ? 'UNDER_REVIEW' : (f === 2 ? 'RESOLVED' : 'OPEN')),
-        assignedOfficer: 'District Vigilance Officer',
-        remarks: f === 2 ? 'Physical resurvey cleared the discrepancy; records reconciled.' : 'Verification notice dispatched to registered owner.',
+        conflictType: cType,
+        severity: cp.riskLevel === 'LOW' ? 'MEDIUM' : cp.riskLevel,
+        reason: cp.riskReasons && cp.riskReasons.length > 0 ? cp.riskReasons[0] : 'Automated spatial-cadastral consistency check anomaly detected.',
+        detectedDate: `2026-02-${(10 + (f % 15)).toString().padStart(2, '0')}`,
+        status: f % 3 === 0 ? 'OPEN' : (f % 3 === 1 ? 'UNDER_REVIEW' : 'RESOLVED'),
+        assignedOfficer: f % 2 === 0 ? 'District Vigilance Officer' : 'Taluk Cadastral Inspector',
+        remarks: f % 3 === 2 ? 'Physical resurvey cleared the discrepancy; records reconciled with Bhoomi register.' : 'Notice dispatched to registered khatadar.',
       },
     });
   }
 
   // 8. Seed Audit Logs
   const auditActions = [
-    { action: 'LOGIN', type: 'AUTH', by: 'admin@landstack.demo', role: 'ADMIN', details: 'Administrator logged into GIS Governance Portal' },
-    { action: 'PARCEL_CREATED', type: 'PARCEL', by: 'admin@landstack.demo', role: 'ADMIN', details: 'Batch ingested 110 cadastral polygons into GeoJSON index' },
-    { action: 'OWNERSHIP_UPDATED', type: 'OWNERSHIP', by: 'officer@landstack.demo', role: 'OFFICER', details: 'Updated mutation index for Belagavi Taluk' },
-    { action: 'SERVICE_CREATED', type: 'SERVICE', by: 'citizen@landstack.demo', role: 'CITIZEN', details: 'Submitted service request REQ-2026-000001' },
-    { action: 'FRAUD_REVIEWED', type: 'ALERT', by: 'officer@landstack.demo', role: 'OFFICER', details: 'Reviewed potential boundary conflict ALR-2026-1001' },
-    { action: 'DOCUMENT_GENERATED', type: 'REPORT', by: 'citizen@landstack.demo', role: 'CITIZEN', details: 'Downloaded PDF Land Card for KA-BLG-001-000101' },
+    { action: 'LOGIN', type: 'AUTH', by: 'anushri@landstack.demo', role: 'CITIZEN', details: 'Citizen anushri logged into GIS Landholder Portal' },
+    { action: 'LOGIN', type: 'AUTH', by: 'admin@landstack.demo', role: 'ADMIN', details: 'Administrator anushri authenticated to LandStack Governance Engine' },
+    { action: 'PARCEL_CREATED', type: 'PARCEL', by: 'admin@landstack.demo', role: 'ADMIN', details: `Batch synchronized ${parcels.length} cadastral spatial parcels into GeoJSON layer` },
+    { action: 'SERVICE_CREATED', type: 'SERVICE', by: 'anushri@landstack.demo', role: 'CITIZEN', details: 'Citizen anushri submitted service request REQ-2026-000001' },
+    { action: 'OWNERSHIP_UPDATED', type: 'OWNERSHIP', by: 'officer@landstack.demo', role: 'OFFICER', details: 'Updated digital mutation extract for Belagavi Sambra Cadastre' },
+    { action: 'FRAUD_REVIEWED', type: 'ALERT', by: 'officer@landstack.demo', role: 'OFFICER', details: 'Reviewed potential boundary conflict ALR-2026-1001 for parcel 105' },
+    { action: 'DOCUMENT_GENERATED', type: 'REPORT', by: 'anushri@landstack.demo', role: 'CITIZEN', details: 'Generated authenticated PDF Land Card with QR code for KA-BLG-001-000101' },
+    { action: 'DISPUTE_FILED', type: 'DISPUTE', by: 'anushri@landstack.demo', role: 'CITIZEN', details: 'Filed demarcation appeal DIS-2026-1001 with Revenue Court' },
   ];
 
   for (let a = 0; a < auditActions.length; a++) {
@@ -401,8 +448,14 @@ async function main() {
       {
         userId: citizen.id,
         title: 'Application REQ-2026-000001 Received',
-        message: 'Your request for Ownership Verification on parcel KA-BLG-001-000101 has been logged and assigned to Tahasildar.',
+        message: 'Namaskara anushri! Your request for Ownership Verification on parcel KA-BLG-001-000101 has been logged and assigned to Tahasildar.',
         type: 'SUCCESS',
+      },
+      {
+        userId: anushriUser.id,
+        title: 'Land Card Ready for Download',
+        message: 'Your official digital Land Card for parcel KA-BLG-001-000101 is verified and available with secure QR verification.',
+        type: 'INFO',
       },
       {
         userId: officer.id,
@@ -413,7 +466,7 @@ async function main() {
       {
         userId: admin.id,
         title: 'System Health & GIS Audit Check',
-        message: 'Spatial index synchronization completed for Belagavi, Mysuru, and Dharwad districts.',
+        message: 'Spatial index synchronization completed for Belagavi, Mysuru, Dharwad, and Bengaluru Rural districts.',
         type: 'INFO',
       },
     ],

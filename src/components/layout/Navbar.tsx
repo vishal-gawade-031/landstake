@@ -20,6 +20,7 @@ import {
   LogIn,
   LogOut,
   User as UserIcon,
+  Layers,
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -32,11 +33,12 @@ export default function Navbar() {
 
   const navLinks = [
     { href: '/', label: 'GIS Map', icon: Map },
+    { href: '/parcels', label: 'Parcels', icon: Layers },
     { href: '/citizen', label: 'Citizen Portal', icon: UserCheck },
     { href: '/services', label: 'Services', icon: FileText },
     { href: '/disputes', label: 'Disputes', icon: ShieldCheck },
     { href: '/dashboard', label: 'Dashboard', icon: BarChart3 },
-    { href: '/admin/fraud-alerts', label: 'Potential Conflicts', icon: AlertTriangle, badge: '10' },
+    { href: '/admin/fraud-alerts', label: 'Potential Conflicts', icon: AlertTriangle, badge: '18' },
     { href: '/satellite-ai', label: 'Satellite AI', icon: Satellite },
     { href: '/admin', label: 'Admin', icon: Settings, adminOnly: true },
   ];
@@ -203,7 +205,7 @@ export default function Navbar() {
                           user.role === 'CITIZEN' ? 'text-emerald-400 font-bold bg-slate-800/60' : 'text-slate-300'
                         }`}
                       >
-                        <span>Citizen (Priyanka Patil)</span>
+                        <span>Citizen (anushri)</span>
                         <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">CITIZEN</span>
                       </button>
 

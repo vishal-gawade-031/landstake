@@ -42,7 +42,7 @@
         "status": "VERIFIED",
         "riskScore": 17,
         "riskLevel": "LOW",
-        "owner": "Sri Basavaraj Bommai",
+        "owner": "anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -318,7 +318,7 @@
         "status": "VERIFIED",
         "riskScore": 12,
         "riskLevel": "LOW",
-        "owner": "Sri Priyanka Patil",
+        "owner": "anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -686,7 +686,7 @@
         "status": "VERIFIED",
         "riskScore": 12,
         "riskLevel": "LOW",
-        "owner": "Sri Priyanka Patil",
+        "owner": "anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -1054,7 +1054,7 @@
         "status": "VERIFIED",
         "riskScore": 12,
         "riskLevel": "LOW",
-        "owner": "Sri Priyanka Patil",
+        "owner": "anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -1422,7 +1422,7 @@
         "status": "VERIFIED",
         "riskScore": 17,
         "riskLevel": "LOW",
-        "owner": "Sri Priyanka Patil",
+        "owner": "anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -1790,7 +1790,7 @@
         "status": "VERIFIED",
         "riskScore": 12,
         "riskLevel": "LOW",
-        "owner": "Sri Priyanka Patil",
+        "owner": "anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -2112,7 +2112,7 @@
         "status": "VERIFIED",
         "riskScore": 45,
         "riskLevel": "MEDIUM",
-        "owner": "Sri Siddaramaiah Urs",
+        "owner": "anushri",
         "overlap": false,
         "areaMismatch": true
       }
@@ -2204,7 +2204,7 @@
         "status": "VERIFIED",
         "riskScore": 20,
         "riskLevel": "LOW",
-        "owner": "Sri Chandrashekhar Murthy",
+        "owner": "Sri anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -2526,7 +2526,7 @@
         "status": "VERIFIED",
         "riskScore": 25,
         "riskLevel": "LOW",
-        "owner": "Sri Chandrashekhar Murthy",
+        "owner": "Sri anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -2848,7 +2848,7 @@
         "status": "VERIFIED",
         "riskScore": 15,
         "riskLevel": "LOW",
-        "owner": "Sri Chandrashekhar Murthy",
+        "owner": "Sri anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -3170,7 +3170,7 @@
         "status": "PENDING_VERIFICATION",
         "riskScore": 15,
         "riskLevel": "LOW",
-        "owner": "Sri Chandrashekhar Murthy",
+        "owner": "Sri anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -3492,7 +3492,7 @@
         "status": "VERIFIED",
         "riskScore": 25,
         "riskLevel": "LOW",
-        "owner": "Sri Chandrashekhar Murthy",
+        "owner": "Sri anushri",
         "overlap": false,
         "areaMismatch": false
       }
@@ -5057,6 +5057,1156 @@
         "riskScore": 18,
         "riskLevel": "LOW",
         "owner": "Sri Sudha Murty Foundation",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71250663862068,
+              13.254062162162162
+            ],
+            [
+              77.7133433613793,
+              13.254087162162163
+            ],
+            [
+              77.71327369331033,
+              13.254737837837839
+            ],
+            [
+              77.71249163862068,
+              13.254704054054054
+            ],
+            [
+              77.71250663862068,
+              13.254062162162162
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000401",
+        "surveyNo": "401/A",
+        "district": "Bengaluru Rural",
+        "taluk": "Devanahalli",
+        "village": "Aerotropolis High-Tech Zone",
+        "area": 2,
+        "gisArea": 2.22,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 35,
+        "riskLevel": "MEDIUM",
+        "owner": "anushri",
+        "overlap": false,
+        "areaMismatch": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71433170676721,
+              13.254194420323088
+            ],
+            [
+              77.71524247461629,
+              13.25421942032309
+            ],
+            [
+              77.71517095542006,
+              13.254942168070837
+            ],
+            [
+              77.7143167067672,
+              13.254904780683448
+            ],
+            [
+              77.71433170676721,
+              13.254194420323088
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000402",
+        "surveyNo": "402/B",
+        "district": "Bengaluru Rural",
+        "taluk": "Hoskote",
+        "village": "Jadigenahalli",
+        "area": 2.35,
+        "gisArea": 2.34,
+        "landUse": "Residential",
+        "status": "PENDING_VERIFICATION",
+        "riskScore": 25,
+        "riskLevel": "LOW",
+        "owner": "anushri",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71600774972535,
+              13.254171949575456
+            ],
+            [
+              77.71699256217273,
+              13.254196949575457
+            ],
+            [
+              77.71691919186155,
+              13.254991769395277
+            ],
+            [
+              77.71599274972534,
+              13.254950778404286
+            ],
+            [
+              77.71600774972535,
+              13.254171949575456
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000403",
+        "surveyNo": "403/C",
+        "district": "Bengaluru Rural",
+        "taluk": "Doddaballapura",
+        "village": "Apparel Park Sector 3",
+        "area": 2.7,
+        "gisArea": 2.69,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 15,
+        "riskLevel": "LOW",
+        "owner": "Sri Kiran Mazumdar",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.7177985740708,
+              13.254090386163774
+            ],
+            [
+              77.71885743043124,
+              13.254115386163775
+            ],
+            [
+              77.71878220902224,
+              13.254766061839451
+            ],
+            [
+              77.7177835740708,
+              13.254732278055666
+            ],
+            [
+              77.7177985740708,
+              13.254090386163774
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000404",
+        "surveyNo": "404/D",
+        "district": "Bengaluru Rural",
+        "taluk": "Devanahalli",
+        "village": "Aerotropolis High-Tech Zone",
+        "area": 3.05,
+        "gisArea": 3.04,
+        "landUse": "Industrial",
+        "status": "VERIFIED",
+        "riskScore": 20,
+        "riskLevel": "LOW",
+        "owner": "Sri D. K. Shivakumar",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.7200105457792,
+              13.253874765627064
+            ],
+            [
+              77.72084726804826,
+              13.253899765627065
+            ],
+            [
+              77.72077759999154,
+              13.254622513374812
+            ],
+            [
+              77.7199955457792,
+              13.254585125987424
+            ],
+            [
+              77.7200105457792,
+              13.253874765627064
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000405",
+        "surveyNo": "405/A",
+        "district": "Bengaluru Rural",
+        "taluk": "Hoskote",
+        "village": "Jadigenahalli",
+        "area": 3.4,
+        "gisArea": 3.39,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 25,
+        "riskLevel": "LOW",
+        "owner": "Sri B. S. Yediyurappa",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71225471218318,
+              13.255598305235157
+            ],
+            [
+              77.7131654851281,
+              13.255623305235158
+            ],
+            [
+              77.71309396580449,
+              13.256418125054978
+            ],
+            [
+              77.71223971218318,
+              13.256377134063987
+            ],
+            [
+              77.71225471218318,
+              13.255598305235157
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000406",
+        "surveyNo": "406/B",
+        "district": "Bengaluru Rural",
+        "taluk": "Doddaballapura",
+        "village": "Tubagere Agro-belt",
+        "area": 3.75,
+        "gisArea": 3.97,
+        "landUse": "Residential",
+        "status": "VERIFIED",
+        "riskScore": 35,
+        "riskLevel": "MEDIUM",
+        "owner": "Sri Narayana Murthy Tech Trust",
+        "overlap": false,
+        "areaMismatch": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71442064186007,
+              13.255806279062522
+            ],
+            [
+              77.71540546031189,
+              13.255831279062523
+            ],
+            [
+              77.71533208985058,
+              13.256481954738199
+            ],
+            [
+              77.71440564186007,
+              13.256448170954414
+            ],
+            [
+              77.71442064186007,
+              13.255806279062522
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000407",
+        "surveyNo": "407/C",
+        "district": "Bengaluru Rural",
+        "taluk": "Devanahalli",
+        "village": "Aerotropolis High-Tech Zone",
+        "area": 4.1,
+        "gisArea": 4.09,
+        "landUse": "Commercial",
+        "status": "DISPUTED",
+        "riskScore": 40,
+        "riskLevel": "MEDIUM",
+        "owner": "anushri",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71632173854903,
+              13.255957523445868
+            ],
+            [
+              77.71738060280357,
+              13.25598252344587
+            ],
+            [
+              77.7173053811972,
+              13.256705271193617
+            ],
+            [
+              77.71630673854902,
+              13.256667883806228
+            ],
+            [
+              77.71632173854903,
+              13.255957523445868
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000408",
+        "surveyNo": "408/D",
+        "district": "Bengaluru Rural",
+        "taluk": "Hoskote",
+        "village": "Jadigenahalli",
+        "area": 4.45,
+        "gisArea": 4.44,
+        "landUse": "Residential",
+        "status": "PENDING_VERIFICATION",
+        "riskScore": 25,
+        "riskLevel": "LOW",
+        "owner": "Sri Kiran Mazumdar",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71816298537941,
+              13.255987961739415
+            ],
+            [
+              77.7189997146003,
+              13.256012961739415
+            ],
+            [
+              77.71893004636978,
+              13.256807781559235
+            ],
+            [
+              77.7181479853794,
+              13.256766790568244
+            ],
+            [
+              77.71816298537941,
+              13.255987961739415
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000409",
+        "surveyNo": "409/A",
+        "district": "Bengaluru Rural",
+        "taluk": "Doddaballapura",
+        "village": "Apparel Park Sector 3",
+        "area": 4.8,
+        "gisArea": 4.79,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 15,
+        "riskLevel": "LOW",
+        "owner": "Sri D. K. Shivakumar",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71989627396373,
+              13.25594458585921
+            ],
+            [
+              77.72080704787913,
+              13.25596958585921
+            ],
+            [
+              77.72073552853125,
+              13.256620261534886
+            ],
+            [
+              77.71988127396372,
+              13.256586477751101
+            ],
+            [
+              77.71989627396373,
+              13.25594458585921
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000410",
+        "surveyNo": "410/B",
+        "district": "Bengaluru Rural",
+        "taluk": "Devanahalli",
+        "village": "Aerotropolis High-Tech Zone",
+        "area": 5.15,
+        "gisArea": 5.14,
+        "landUse": "Industrial",
+        "status": "VERIFIED",
+        "riskScore": 20,
+        "riskLevel": "LOW",
+        "owner": "Sri B. S. Yediyurappa",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71188086595753,
+              13.257517321903949
+            ],
+            [
+              77.71286569112502,
+              13.25754232190395
+            ],
+            [
+              77.71279232049582,
+              13.258265069651697
+            ],
+            [
+              77.71186586595752,
+              13.258227682264309
+            ],
+            [
+              77.71188086595753,
+              13.257517321903949
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000411",
+        "surveyNo": "411/C",
+        "district": "Bengaluru Rural",
+        "taluk": "Hoskote",
+        "village": "Jadigenahalli",
+        "area": 5.5,
+        "gisArea": 5.72,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 45,
+        "riskLevel": "MEDIUM",
+        "owner": "Sri Narayana Murthy Tech Trust",
+        "overlap": false,
+        "areaMismatch": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.7140968925359,
+              13.25739009204878
+            ],
+            [
+              77.71515576288287,
+              13.257415092048781
+            ],
+            [
+              77.7150805411242,
+              13.258209911868601
+            ],
+            [
+              77.7140818925359,
+              13.25816892087761
+            ],
+            [
+              77.7140968925359,
+              13.25739009204878
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000412",
+        "surveyNo": "412/D",
+        "district": "Bengaluru Rural",
+        "taluk": "Doddaballapura",
+        "village": "Tubagere Agro-belt",
+        "area": 5.85,
+        "gisArea": 5.84,
+        "landUse": "Residential",
+        "status": "VERIFIED",
+        "riskScore": 15,
+        "riskLevel": "LOW",
+        "owner": "anushri",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71645978915929,
+              13.257554847578563
+            ],
+            [
+              77.71729652321596,
+              13.257579847578564
+            ],
+            [
+              77.71722685486453,
+              13.25823052325424
+            ],
+            [
+              77.71644478915928,
+              13.258196739470455
+            ],
+            [
+              77.71645978915929,
+              13.257554847578563
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000413",
+        "surveyNo": "413/A",
+        "district": "Bengaluru Rural",
+        "taluk": "Devanahalli",
+        "village": "Aerotropolis High-Tech Zone",
+        "area": 6.2,
+        "gisArea": 6.19,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 15,
+        "riskLevel": "LOW",
+        "owner": "Sri Kiran Mazumdar",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.7184418438883,
+              13.257710159533492
+            ],
+            [
+              77.71935262418057,
+              13.257735159533492
+            ],
+            [
+              77.71928110467326,
+              13.25845790728124
+            ],
+            [
+              77.7184268438883,
+              13.258420519893852
+            ],
+            [
+              77.7184418438883,
+              13.257710159533492
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000414",
+        "surveyNo": "414/B",
+        "district": "Bengaluru Rural",
+        "taluk": "Hoskote",
+        "village": "Jadigenahalli",
+        "area": 6.55,
+        "gisArea": 6.54,
+        "landUse": "Residential",
+        "status": "PENDING_VERIFICATION",
+        "riskScore": 45,
+        "riskLevel": "MEDIUM",
+        "owner": "Sri D. K. Shivakumar",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.72017360799175,
+              13.257788211561229
+            ],
+            [
+              77.72115843433915,
+              13.25781321156123
+            ],
+            [
+              77.72108506368046,
+              13.25860803138105
+            ],
+            [
+              77.72015860799175,
+              13.258567040390059
+            ],
+            [
+              77.72017360799175,
+              13.257788211561229
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000415",
+        "surveyNo": "415/C",
+        "district": "Bengaluru Rural",
+        "taluk": "Doddaballapura",
+        "village": "Apparel Park Sector 3",
+        "area": 6.9,
+        "gisArea": 6.89,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 15,
+        "riskLevel": "LOW",
+        "owner": "Sri B. S. Yediyurappa",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.7118676540338,
+              13.259592219730193
+            ],
+            [
+              77.71292653321849,
+              13.259617219730194
+            ],
+            [
+              77.71285131123886,
+              13.26026789540587
+            ],
+            [
+              77.71185265403379,
+              13.260234111622085
+            ],
+            [
+              77.7118676540338,
+              13.259592219730193
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000416",
+        "surveyNo": "416/D",
+        "district": "Bengaluru Rural",
+        "taluk": "Devanahalli",
+        "village": "Aerotropolis High-Tech Zone",
+        "area": 7.25,
+        "gisArea": 7.47,
+        "landUse": "Industrial",
+        "status": "VERIFIED",
+        "riskScore": 40,
+        "riskLevel": "MEDIUM",
+        "owner": "Sri Narayana Murthy Tech Trust",
+        "overlap": false,
+        "areaMismatch": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71391933213516,
+              13.259368545462793
+            ],
+            [
+              77.71475607217663,
+              13.259393545462794
+            ],
+            [
+              77.71468640367559,
+              13.260116293210542
+            ],
+            [
+              77.71390433213516,
+              13.260078905823153
+            ],
+            [
+              77.71391933213516,
+              13.259368545462793
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000417",
+        "surveyNo": "417/A",
+        "district": "Bengaluru Rural",
+        "taluk": "Hoskote",
+        "village": "Jadigenahalli",
+        "area": 7.6,
+        "gisArea": 7.59,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 25,
+        "riskLevel": "LOW",
+        "owner": "anushri",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71608705815551,
+              13.259197810591713
+            ],
+            [
+              77.71699784384165,
+              13.259222810591714
+            ],
+            [
+              77.71692632419949,
+              13.260017630411534
+            ],
+            [
+              77.7160720581555,
+              13.259976639420543
+            ],
+            [
+              77.71608705815551,
+              13.259197810591713
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000418",
+        "surveyNo": "418/B",
+        "district": "Bengaluru Rural",
+        "taluk": "Doddaballapura",
+        "village": "Tubagere Agro-belt",
+        "area": 7.95,
+        "gisArea": 7.94,
+        "landUse": "Residential",
+        "status": "VERIFIED",
+        "riskScore": 15,
+        "riskLevel": "LOW",
+        "owner": "Sri Kiran Mazumdar",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71833067904825,
+              13.259311964712808
+            ],
+            [
+              77.7193155109767,
+              13.259336964712809
+            ],
+            [
+              77.7192421401785,
+              13.259987640388484
+            ],
+            [
+              77.71831567904825,
+              13.2599538566047
+            ],
+            [
+              77.71833067904825,
+              13.259311964712808
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000419",
+        "surveyNo": "419/C",
+        "district": "Bengaluru Rural",
+        "taluk": "Devanahalli",
+        "village": "Aerotropolis High-Tech Zone",
+        "area": 2.3,
+        "gisArea": 2.29,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 15,
+        "riskLevel": "LOW",
+        "owner": "Sri D. K. Shivakumar",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.72039217200074,
+              13.259456101568059
+            ],
+            [
+              77.72145105077014,
+              13.25948110156806
+            ],
+            [
+              77.7213758288009,
+              13.260203849315808
+            ],
+            [
+              77.72037717200074,
+              13.260166461928419
+            ],
+            [
+              77.72039217200074,
+              13.259456101568059
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000420",
+        "surveyNo": "420/D",
+        "district": "Bengaluru Rural",
+        "taluk": "Hoskote",
+        "village": "Jadigenahalli",
+        "area": 2.65,
+        "gisArea": 2.64,
+        "landUse": "Residential",
+        "status": "PENDING_VERIFICATION",
+        "riskScore": 25,
+        "riskLevel": "LOW",
+        "owner": "Sri B. S. Yediyurappa",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.7123290512968,
+              13.261372679140235
+            ],
+            [
+              77.71316579794026,
+              13.261397679140236
+            ],
+            [
+              77.71309612927418,
+              13.262192498960056
+            ],
+            [
+              77.7123140512968,
+              13.262151507969065
+            ],
+            [
+              77.7123290512968,
+              13.261372679140235
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000421",
+        "surveyNo": "421/A",
+        "district": "Bengaluru Rural",
+        "taluk": "Doddaballapura",
+        "village": "Apparel Park Sector 3",
+        "area": 3,
+        "gisArea": 3.22,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 35,
+        "riskLevel": "MEDIUM",
+        "owner": "Sri Narayana Murthy Tech Trust",
+        "overlap": false,
+        "areaMismatch": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71400528455575,
+              13.261429493289869
+            ],
+            [
+              77.7149160778881,
+              13.26145449328987
+            ],
+            [
+              77.71484455805479,
+              13.262105168965546
+            ],
+            [
+              77.71399028455575,
+              13.26207138518176
+            ],
+            [
+              77.71400528455575,
+              13.261429493289869
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000422",
+        "surveyNo": "422/B",
+        "district": "Bengaluru Rural",
+        "taluk": "Devanahalli",
+        "village": "Aerotropolis High-Tech Zone",
+        "area": 3.35,
+        "gisArea": 3.34,
+        "landUse": "Industrial",
+        "status": "VERIFIED",
+        "riskScore": 20,
+        "riskLevel": "LOW",
+        "owner": "anushri",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.7158325920419,
+              13.261224355864266
+            ],
+            [
+              77.71681743146226,
+              13.261249355864267
+            ],
+            [
+              77.71674406047674,
+              13.261972103612015
+            ],
+            [
+              77.7158175920419,
+              13.261934716224626
+            ],
+            [
+              77.7158325920419,
+              13.261224355864266
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000423",
+        "surveyNo": "423/C",
+        "district": "Bengaluru Rural",
+        "taluk": "Hoskote",
+        "village": "Jadigenahalli",
+        "area": 3.7,
+        "gisArea": 3.69,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 25,
+        "riskLevel": "LOW",
+        "owner": "Sri Kiran Mazumdar",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.71793570738785,
+              13.261020846009254
+            ],
+            [
+              77.71899459279994,
+              13.261045846009255
+            ],
+            [
+              77.71891937066464,
+              13.261840665829075
+            ],
+            [
+              77.71792070738785,
+              13.261799674838084
+            ],
+            [
+              77.71793570738785,
+              13.261020846009254
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000424",
+        "surveyNo": "424/D",
+        "district": "Bengaluru Rural",
+        "taluk": "Doddaballapura",
+        "village": "Tubagere Agro-belt",
+        "area": 4.05,
+        "gisArea": 4.04,
+        "landUse": "Residential",
+        "status": "VERIFIED",
+        "riskScore": 15,
+        "riskLevel": "LOW",
+        "owner": "Sri D. K. Shivakumar",
+        "overlap": false,
+        "areaMismatch": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.72033388096898,
+              13.26108104648976
+            ],
+            [
+              77.72117062643541,
+              13.261106046489761
+            ],
+            [
+              77.72110095779874,
+              13.261756722165437
+            ],
+            [
+              77.72031888096897,
+              13.261722938381652
+            ],
+            [
+              77.72033388096898,
+              13.26108104648976
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "ulpin": "KA-BLR-004-000425",
+        "surveyNo": "425/A",
+        "district": "Bengaluru Rural",
+        "taluk": "Devanahalli",
+        "village": "Aerotropolis High-Tech Zone",
+        "area": 4.4,
+        "gisArea": 4.39,
+        "landUse": "Commercial",
+        "status": "VERIFIED",
+        "riskScore": 15,
+        "riskLevel": "LOW",
+        "owner": "Sri B. S. Yediyurappa",
         "overlap": false,
         "areaMismatch": false
       }

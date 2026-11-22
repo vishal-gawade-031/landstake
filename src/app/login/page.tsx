@@ -53,8 +53,8 @@ function LoginContent() {
     {
       role: 'ADMIN' as const,
       title: 'Administrator',
-      name: 'Dr. Ramesh Narayan (IAS)',
-      designation: 'District Collector & Land Settlement Officer',
+      name: 'anushri',
+      designation: 'District Land Governance Commissioner (IAS)',
       email: 'admin@landstack.demo',
       defaultPass: 'admin123',
       icon: Shield,
@@ -81,9 +81,9 @@ function LoginContent() {
     {
       role: 'CITIZEN' as const,
       title: 'Citizen Landholder',
-      name: 'Priyanka Patil',
+      name: 'anushri',
       designation: 'Registered Khatadar / Landowner',
-      email: 'citizen@landstack.demo',
+      email: 'anushri@landstack.demo',
       defaultPass: 'citizen123',
       icon: UserCheck,
       badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',

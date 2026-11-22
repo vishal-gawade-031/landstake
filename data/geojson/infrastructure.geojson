@@ -78,6 +78,32 @@
         "category": "Transit Corridor",
         "status": "Operational"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.708,
+            13.251
+          ],
+          [
+            77.718,
+            13.254
+          ],
+          [
+            77.728,
+            13.257
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Bengaluru Satellite Town Ring Road (STRR NH-948A)",
+        "type": "Highways",
+        "category": "Expressway Corridor",
+        "status": "Under Construction"
+      }
     }
   ]
 }

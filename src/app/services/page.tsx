@@ -62,8 +62,8 @@ function ServicesContent() {
   // Form states
   const [parcelUlpin, setParcelUlpin] = useState('KA-BLG-001-000101');
   const [serviceType, setServiceType] = useState('Ownership Verification');
-  const [citizenName, setCitizenName] = useState(user?.name || 'Priyanka Patil');
-  const [citizenEmail, setCitizenEmail] = useState(user?.email || 'citizen@landstack.demo');
+  const [citizenName, setCitizenName] = useState(user?.name || 'anushri');
+  const [citizenEmail, setCitizenEmail] = useState(user?.email || 'anushri@landstack.demo');
   const [citizenPhone, setCitizenPhone] = useState('+91 98450 00303');
   const [remarks, setRemarks] = useState('');
   const [submitting, setSubmitting] = useState(false);

@@ -50,14 +50,14 @@ export default function AdminPage() {
   }, []);
 
   const sections = [
-    { id: 'parcels', label: 'Cadastral Parcels', icon: Layers, count: '110' },
-    { id: 'users', label: 'System Users', icon: Users, count: '3' },
+    { id: 'parcels', label: 'Cadastral Parcels', icon: Layers, count: '135' },
+    { id: 'users', label: 'System Users', icon: Users, count: '4' },
     { id: 'layers', label: 'GIS Layers & Spatial Datasets', icon: Layers, count: '7' },
     { id: 'departments', label: 'Departments & Cells', icon: Building, count: '4' },
-    { id: 'services', label: 'Service Requests', icon: FileText, count: '8' },
-    { id: 'disputes', label: 'Disputes Docket', icon: Scale, count: '6' },
-    { id: 'conflicts', label: 'Potential Conflicts', icon: ShieldAlert, count: '10' },
-    { id: 'documents', label: 'Digitized Documents', icon: Folder, count: '110' },
+    { id: 'services', label: 'Service Requests', icon: FileText, count: '16' },
+    { id: 'disputes', label: 'Disputes Docket', icon: Scale, count: '16' },
+    { id: 'conflicts', label: 'Potential Conflicts', icon: ShieldAlert, count: '18' },
+    { id: 'documents', label: 'Digitized Documents', icon: Folder, count: '135' },
     { id: 'audit', label: 'Audit Logs', icon: History, count: `${auditLogs.length}` },
     { id: 'settings', label: 'System Settings', icon: Settings },
   ];
@@ -78,7 +78,7 @@ export default function AdminPage() {
             onClick={() => switchRole('ADMIN')}
             className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md transition-colors"
           >
-            Switch to Admin Persona (Dr. Ramesh Narayan, IAS)
+            Switch to Admin Persona (anushri)
           </button>
         </div>
       </div>
@@ -243,7 +243,7 @@ export default function AdminPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800">ADMIN</span>
-                    <p className="font-bold text-slate-900 dark:text-white mt-1">Dr. Ramesh Narayan (IAS)</p>
+                    <p className="font-bold text-slate-900 dark:text-white mt-1">anushri</p>
                     <p className="text-slate-400 text-[11px]">admin@landstack.demo</p>
                     <p className="text-[10px] text-slate-500">Revenue & Land Records Secretariat</p>
                   </div>
@@ -257,8 +257,8 @@ export default function AdminPage() {
 
                   <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">CITIZEN</span>
-                    <p className="font-bold text-slate-900 dark:text-white mt-1">Priyanka Patil</p>
-                    <p className="text-slate-400 text-[11px]">citizen@landstack.demo</p>
+                    <p className="font-bold text-slate-900 dark:text-white mt-1">anushri</p>
+                    <p className="text-slate-400 text-[11px]">anushri@landstack.demo</p>
                     <p className="text-[10px] text-slate-500">General Public Citizen Account</p>
                   </div>
                 </div>

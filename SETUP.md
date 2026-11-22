@@ -58,6 +58,6 @@ npm run test
 |:---|:---|:---|:---|
 | **Administrator** | `admin@landstack.demo` | `admin123` | Revenue & Land Records Secretariat (IAS) |
 | **Revenue Officer** | `officer@landstack.demo` | `officer123` | Taluk Revenue Officer & Cadastral Cell (KAS) |
-| **Citizen** | `citizen@landstack.demo` | `citizen123` | Registered Citizen (Priyanka Patil) |
+| **Citizen** | `anushri@landstack.demo` / `citizen@landstack.demo` | `citizen123` | Registered Citizen (anushri) |
 
 *You can also switch personas dynamically using the active profile dropdown in the top navigation bar.*

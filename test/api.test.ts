@@ -49,11 +49,15 @@ async function runTests() {
     const citizenUser = users.find(u => u.email === 'citizen@landstack.demo');
     assert(citizenUser !== undefined, 'Citizen user citizen@landstack.demo found');
     if (citizenUser) {
+      assert(citizenUser.name === 'anushri', `Citizen user name is set to "anushri" (Found: ${citizenUser.name})`);
       const isPasswordValid = await bcrypt.compare('citizen123', citizenUser.password);
       assert(isPasswordValid, 'Citizen user password hashes and verifies with bcrypt (citizen123)');
       const isWrongPass = await bcrypt.compare('wrongpass', citizenUser.password);
       assert(!isWrongPass, 'Invalid password correctly rejected by authentication security layer');
     }
+
+    const anushriAccount = users.find(u => u.email === 'anushri@landstack.demo');
+    assert(anushriAccount !== undefined && anushriAccount.name === 'anushri', 'Dedicated anushri@landstack.demo account configured with name "anushri"');
 
     // Verify JWT Token & RBAC
     const token = signToken({
@@ -84,6 +88,7 @@ async function runTests() {
 
     assert(parcel101 !== null, `Parcel ${sampleUlpin} exists in database`);
     assert(parcel101?.ownershipRecords.length! > 0, `Parcel has linked OwnershipRecord`);
+    assert(parcel101?.ownershipRecords[0].ownerName === 'anushri', `Parcel 101 ownership record is registered to "anushri"`);
     assert(parcel101?.rorRecords.length! > 0, `Parcel has linked RoR record`);
     assert(parcel101?.registrations.length! > 0, `Parcel has linked Registration deed`);
     assert(parcel101?.landUse === 'Residential', `Parcel 101 land use is Residential`);

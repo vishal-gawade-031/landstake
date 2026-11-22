@@ -162,7 +162,7 @@ export function generateAllParcels() {
       hasRegistrationConflict: hasRegConflict,
       hasEncumbrance,
       hasTaxIssue,
-      ownerName: `Sri ${['Basavaraj Bommai', 'Anand Kulkarni', 'Suresh Patil', 'Mallikarjun Hiremath', 'Lakshmi Hebbalkar', 'Ramesh Jarkiholi', 'Priyanka Patil', 'Santosh Lad'][i % 8]}`,
+      ownerName: counter === 101 ? 'anushri' : (i % 8 === 6 ? 'anushri' : `Sri ${['Basavaraj Bommai', 'Anand Kulkarni', 'Suresh Patil', 'Mallikarjun Hiremath', 'Lakshmi Hebbalkar', 'Ramesh Jarkiholi', 'anushri', 'Santosh Lad'][i % 8]}`),
       annualTax: +(4500 + (i * 350)).toFixed(0),
       taxStatus: hasTaxIssue ? 'OVERDUE' : (i % 6 === 0 ? 'PARTIAL' : 'PAID'),
     };
@@ -276,7 +276,7 @@ export function generateAllParcels() {
       hasRegistrationConflict: hasRegConflict,
       hasEncumbrance,
       hasTaxIssue,
-      ownerName: `Sri ${['Siddaramaiah Urs', 'Krishnaraja Wodeyar', 'Chandrashekhar Murthy', 'Devanur Mahadeva', 'Girija Prasad', 'Sowmya Reddy', 'Raghavendra Rao'][i % 7]}`,
+      ownerName: counter === 201 ? 'anushri' : `Sri ${['Siddaramaiah Urs', 'Krishnaraja Wodeyar', 'anushri', 'Devanur Mahadeva', 'Girija Prasad', 'Sowmya Reddy', 'Raghavendra Rao'][i % 7]}`,
       annualTax: +(5200 + (i * 420)).toFixed(0),
       taxStatus: hasTaxIssue ? 'OVERDUE' : 'PAID',
     };
@@ -420,6 +420,122 @@ export function generateAllParcels() {
     counter++;
   }
 
+  // District 4: Bengaluru Rural (25 parcels)
+  const blrTaluks = [
+    { name: 'Devanahalli', villages: ['Aerotropolis High-Tech Zone', 'Budigere Cross', 'Kannamangala'] },
+    { name: 'Hoskote', villages: ['Auto-Hub Industrial Park', 'Jadigenahalli', 'Anneshwara'] },
+    { name: 'Doddaballapura', villages: ['Apparel Park Sector 3', 'Tubagere Agro-belt'] },
+  ];
+  const blrBaseLng = 77.7126;
+  const blrBaseLat = 13.2544;
+  counter = 401;
+
+  for (let i = 0; i < 25; i++) {
+    const talukObj = blrTaluks[i % blrTaluks.length];
+    const village = talukObj.villages[i % talukObj.villages.length];
+    const ulpin = `KA-BLR-004-000${counter}`;
+    const surveyNo = `${counter}/${String.fromCharCode(65 + (i % 4))}`;
+
+    const row = Math.floor(i / 5);
+    const col = i % 5;
+    const cLng = blrBaseLng + (col * 0.0020) + (Math.cos(i) * 0.0003);
+    const cLat = blrBaseLat + (row * 0.0018) + (Math.sin(i) * 0.0002);
+
+    const landUse = i % 2 === 0 ? 'Commercial' : (i % 3 === 0 ? 'Industrial' : 'Residential');
+    const recArea = +(2.0 + (i * 0.35) % 6.0).toFixed(2);
+    const hasAreaMismatch = i % 5 === 0;
+    const gisArea = hasAreaMismatch ? +(recArea + 0.22).toFixed(2) : +(recArea - 0.01).toFixed(2);
+    const areaDiff = +Math.abs(recArea - gisArea).toFixed(2);
+
+    const hasOwnershipConflict = counter === 407;
+    const hasRegConflict = counter === 414;
+    const hasEncumbrance = i % 3 === 1;
+    const hasTaxIssue = i % 6 === 3;
+
+    let riskScore = 15;
+    const reasons: string[] = [];
+    if (hasAreaMismatch) { riskScore += 20; reasons.push('Cadastral polygon GIS boundary deviates from recorded survey extent'); }
+    if (hasOwnershipConflict) { riskScore += 25; reasons.push('High-value commercial conversion dispute pending before KIADB'); }
+    if (hasRegConflict) { riskScore += 20; reasons.push('Stamp duty valuation discrepancy under audit scrutiny'); }
+    if (hasEncumbrance) { riskScore += 10; reasons.push('Commercial infrastructure consortium mortgage registered'); }
+    if (hasTaxIssue) { riskScore += 5; reasons.push('Industrial development cess overdue'); }
+
+    if (riskScore > 100) riskScore = 100;
+    let riskLevel = 'LOW';
+    if (riskScore > 75) riskLevel = 'CRITICAL';
+    else if (riskScore > 50) riskLevel = 'HIGH';
+    else if (riskScore > 25) riskLevel = 'MEDIUM';
+
+    let status = 'VERIFIED';
+    if (riskLevel === 'CRITICAL' || riskLevel === 'HIGH') status = 'RESTRICTED';
+    else if (hasOwnershipConflict) status = 'DISPUTED';
+    else if (counter % 6 === 0) status = 'PENDING_VERIFICATION';
+
+    const geom = createPolygon(cLng, cLat, 85 + (i % 4) * 8, 75 + (i % 3) * 8);
+    const bounds = [
+      [cLat - 0.0006, cLng - 0.0007],
+      [cLat + 0.0006, cLng + 0.0007],
+    ];
+
+    const ownerName = counter === 401 ? 'anushri' : (i % 5 === 1 ? 'anushri' : `Sri ${['Narayana Murthy Tech Trust', 'Venture Green Infra', 'Kiran Mazumdar', 'D. K. Shivakumar', 'B. S. Yediyurappa'][i % 5]}`);
+
+    const parcel: ParcelMeta = {
+      ulpin,
+      surveyNo,
+      subDivision: `${(i % 3) + 1}`,
+      district: 'Bengaluru Rural',
+      taluk: talukObj.name,
+      village,
+      hobli: `${talukObj.name} Industrial`,
+      area: recArea,
+      gisArea,
+      areaDifference: areaDiff,
+      landUse,
+      status,
+      centroidLat: +cLat.toFixed(6),
+      centroidLng: +cLng.toFixed(6),
+      boundsJson: JSON.stringify(bounds),
+      geojsonGeometry: geom,
+      riskScore,
+      riskLevel,
+      riskReasons: reasons,
+      hasBoundaryOverlap: false,
+      hasAreaMismatch,
+      hasOwnershipConflict,
+      hasRegistrationConflict: hasRegConflict,
+      hasEncumbrance,
+      hasTaxIssue,
+      ownerName,
+      annualTax: +(7500 + (i * 650)).toFixed(0),
+      taxStatus: hasTaxIssue ? 'OVERDUE' : 'PAID',
+    };
+
+    parcels.push(parcel);
+
+    geojsonFeatures.push({
+      type: 'Feature',
+      geometry: geom,
+      properties: {
+        ulpin,
+        surveyNo,
+        district: 'Bengaluru Rural',
+        taluk: talukObj.name,
+        village,
+        area: recArea,
+        gisArea,
+        landUse,
+        status,
+        riskScore,
+        riskLevel,
+        owner: parcel.ownerName,
+        overlap: false,
+        areaMismatch: hasAreaMismatch,
+      },
+    });
+
+    counter++;
+  }
+
   return { parcels, geojson: { type: 'FeatureCollection', features: geojsonFeatures } };
 }
 
@@ -515,6 +631,28 @@ export function generateRestrictionsGeoJSON() {
           regulation: 'NHAI Corridor reservation 45 meters from centerline',
           status: 'Review Required'
         }
+      },
+      {
+        type: 'Feature',
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [77.7100, 13.2520],
+            [77.7220, 13.2520],
+            [77.7210, 13.2580],
+            [77.7090, 13.2580],
+            [77.7100, 13.2520]
+          ]]
+        },
+        properties: {
+          id: 'REST-BLR-005',
+          name: 'Kempegowda Int. Airport Eco-Radar Sensitivity Zone',
+          type: 'Airport Buffer',
+          district: 'Bengaluru Rural',
+          severity: 'HIGH',
+          regulation: 'AAI Aeronautical Height & Land Use Clearance Directive',
+          status: 'Review Required'
+        }
       }
     ]
   };
@@ -574,6 +712,23 @@ export function generateInfrastructureGeoJSON() {
           type: 'Infrastructure',
           category: 'Transit Corridor',
           status: 'Operational'
+        }
+      },
+      {
+        type: 'Feature',
+        geometry: {
+          type: 'LineString',
+          coordinates: [
+            [77.7080, 13.2510],
+            [77.7180, 13.2540],
+            [77.7280, 13.2570]
+          ]
+        },
+        properties: {
+          name: 'Bengaluru Satellite Town Ring Road (STRR NH-948A)',
+          type: 'Highways',
+          category: 'Expressway Corridor',
+          status: 'Under Construction'
         }
       }
     ]

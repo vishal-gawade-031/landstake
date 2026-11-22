@@ -38,7 +38,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="space-y-2">
+          {/* <div className="space-y-2">
             <h4 className="font-bold text-white text-xs uppercase tracking-wider">Spatial & Records</h4>
             <ul className="space-y-1.5 text-[11px]">
               <li>
@@ -67,9 +67,9 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </div> */}
 
-          {/* Advanced Governance Modules */}
+          {/* Advanced Governance Modules
           <div className="space-y-2">
             <h4 className="font-bold text-white text-xs uppercase tracking-wider">Intelligence & Admin</h4>
             <ul className="space-y-1.5 text-[11px]">
@@ -95,7 +95,7 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </div> */}
 
           {/* Academic Prototype Notice */}
           <div className="space-y-2 bg-slate-900/60 p-4 rounded-xl border border-slate-800">
