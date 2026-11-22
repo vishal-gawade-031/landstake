@@ -21,7 +21,6 @@ import {
   User as UserIcon,
   Layers,
   Building2,
-  FileCheck,
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -32,22 +31,23 @@ export default function Navbar() {
   const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Role-Segregated Navigation Links with Parcels Directory
+  const isLoginPage = pathname === '/login';
+  const isAuthenticated = !!user;
+  const showNavItems = isAuthenticated && !isLoginPage;
+
+  // Role-Segregated Navigation Links
+  // Only appeared after user is valid (hidden completely on login page / unauthenticated)
   const getNavLinks = () => {
-    if (!user) {
-      return [
-        { href: '/', label: 'GIS Map', icon: Map },
-        { href: '/parcels', label: 'Parcels', icon: Layers },
-        { href: '/services', label: 'Services', icon: FileText },
-      ];
+    if (!showNavItems) {
+      return [];
     }
 
     if (user.role === 'CITIZEN') {
       return [
         { href: '/', label: 'GIS Map', icon: Map },
         { href: '/parcels', label: 'Parcels', icon: Layers },
+        { href: '/services', label: 'Services', icon: FileText },
         { href: '/citizen', label: 'Citizen Portal', icon: UserCheck },
-        { href: '/services', label: 'Apply for Services', icon: FileText },
         { href: '/disputes', label: 'My Disputes', icon: ShieldCheck },
       ];
     }
@@ -56,6 +56,7 @@ export default function Navbar() {
       return [
         { href: '/', label: 'GIS Map', icon: Map },
         { href: '/parcels', label: 'Parcels', icon: Layers },
+        { href: '/services', label: 'Services', icon: FileText },
         { href: '/officer', label: 'Officer Workspace', icon: Building2 },
         { href: '/admin/fraud-alerts', label: 'Potential Conflicts', icon: AlertTriangle, badge: '10' },
       ];
@@ -65,6 +66,7 @@ export default function Navbar() {
     return [
       { href: '/', label: 'GIS Map', icon: Map },
       { href: '/parcels', label: 'Parcels', icon: Layers },
+      { href: '/services', label: 'Services', icon: FileText },
       { href: '/admin', label: 'Admin Console', icon: Settings },
       { href: '/dashboard', label: 'Executive Analytics', icon: BarChart3 },
       { href: '/admin/fraud-alerts', label: 'Conflict Surveillance', icon: AlertTriangle, badge: '10' },
@@ -111,7 +113,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo & Title */}
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2.5 group">
+            <Link href={isAuthenticated ? '/' : '/login'} className="flex items-center gap-2.5 group">
               <div className="w-10 h-10 rounded-lg bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
                 <Map className="w-6 h-6 text-white" />
               </div>
@@ -129,45 +131,49 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Quick Search */}
-          <form onSubmit={handleSearchSubmit} className="hidden md:flex items-center relative max-w-xs w-full ml-4">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
-            <input
-              type="text"
-              placeholder="Search area name or number (ULPIN, Survey #, Village)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-full pl-9 pr-4 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-            />
-          </form>
+          {/* Quick Search - Only rendered after user is valid */}
+          {showNavItems && (
+            <form onSubmit={handleSearchSubmit} className="hidden md:flex items-center relative max-w-xs w-full ml-4">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Search area name or number (ULPIN, Survey #, Village)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-slate-800/80 border border-slate-700 rounded-full pl-9 pr-4 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+              />
+            </form>
+          )}
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
-            {navLinks.map((item) => {
-              const Icon = item.icon;
-              const isActive = pathname === item.href;
+          {/* Desktop Navigation Links - Only rendered after user is valid */}
+          {showNavItems && (
+            <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+              {navLinks.map((item) => {
+                const Icon = item.icon;
+                const isActive = pathname === item.href;
 
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
-                    isActive
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{item.label}</span>
-                  {item.badge && (
-                    <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-500/30 text-amber-300 border border-amber-500/40">
-                      {item.badge}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                      isActive
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{item.label}</span>
+                    {item.badge && (
+                      <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-500/30 text-amber-300 border border-amber-500/40">
+                        {item.badge}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+          )}
 
           {/* User Auth & Role Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
@@ -255,7 +261,7 @@ export default function Navbar() {
                   <span>Log Out</span>
                 </button>
               </>
-            ) : (
+            ) : !isLoginPage ? (
               <Link
                 href="/login"
                 className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md transition-all"
@@ -263,32 +269,36 @@ export default function Navbar() {
                 <LogIn className="w-3.5 h-3.5" />
                 <span>Sign In</span>
               </Link>
-            )}
+            ) : null}
 
-            {/* Mobile Hamburger Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
-              aria-label="Toggle Navigation"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+            {/* Mobile Hamburger Button - only shown if there are links or user session */}
+            {(showNavItems || user) && (
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                aria-label="Toggle Navigation"
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            )}
           </div>
         </div>
       </div>
 
       {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
+      {mobileMenuOpen && (showNavItems || user) && (
         <div className="lg:hidden border-t border-slate-800 bg-slate-900 px-4 pt-3 pb-6 space-y-3">
-          <form onSubmit={handleSearchSubmit} className="mb-2">
-            <input
-              type="text"
-              placeholder="Search ULPIN (e.g. KA-BLG-001-000101)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-400"
-            />
-          </form>
+          {showNavItems && (
+            <form onSubmit={handleSearchSubmit} className="mb-2">
+              <input
+                type="text"
+                placeholder="Search area or number (e.g. KA-BLG-001-000101)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-400"
+              />
+            </form>
+          )}
 
           {/* User Status in Mobile */}
           {user ? (
@@ -305,16 +315,7 @@ export default function Navbar() {
                 <span>Logout</span>
               </button>
             </div>
-          ) : (
-            <Link
-              href="/login"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-2"
-            >
-              <LogIn className="w-4 h-4" />
-              <span>Sign In to Member Portal</span>
-            </Link>
-          )}
+          ) : null}
 
           {navLinks.map((item) => {
             const Icon = item.icon;
@@ -346,4 +347,3 @@ export default function Navbar() {
     </header>
   );
 }
-
